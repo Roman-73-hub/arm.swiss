@@ -6,7 +6,7 @@ import os, sys, html, json, shutil, urllib.parse
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/arm/site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.arm.swiss"
-CSS_V = "4"
+CSS_V = "5"
 E = html.escape
 
 ADDR = "Arm AG · Unterer Mattenweg 11 · 3920 Zermatt"
@@ -109,6 +109,13 @@ T = {
   "notfound_t": "Seite nicht gefunden",
   "notfound": "Diese Seite gibt es nicht oder nicht mehr.",
 },
+"fr": {
+  "lang": "fr-CH", "path": "/", "other": "/privacy-policy/", "other_label": "EN", "other_name": "English",
+  "home": "ARM – Private Office, page d'accueil",
+  "country": "Suisse",
+  "imprint": ("Mentions légales", "/legal-notice/"), "privacy": ("Protection des données", "/fr/protection-des-donnees/"),
+  "back": "Retour à la page d'accueil",
+},
 }
 
 LEGAL = {
@@ -122,11 +129,16 @@ LEGAL = {
   ]),
   "privacy": ("Privacy", [
     ("Controller", f"Arm AG, Unterer Mattenweg 11, 3920 Zermatt, Switzerland, <a href=\"mailto:{MAIL}\">{MAIL}</a>"),
-    ("This website", "This website sets no cookies, uses no analytics or tracking tools and loads no fonts or content from third parties."),
+    ("This website", "This website sets no cookies, uses no analytics or tracking tools and loads no fonts or content from third parties. On the survey pages, answers are only transmitted when you press Send, directly to the form service of HubSpot (see below)."),
     ("Hosting", "The website is hosted on GitHub Pages (GitHub Inc., USA). When a page is requested, GitHub processes technically necessary data such as the IP address, time and requested page in order to deliver and protect the site. This data may be processed in the United States."),
     ("E-mail and phone", "If you write or call, Arm AG uses your details only to handle your enquiry. E-mail is provided by Microsoft 365. Data is not passed on to third parties without your consent unless the law requires it."),
-    ("Your rights", f"Under the Swiss Federal Act on Data Protection (FADP) you may request information about your data, its correction or its deletion. Please write to <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
-    ("Version", "November 2026"),
+    ("Business contacts", "Arm AG keeps the professional contact details of investors, family offices, operators, owners, developers and institutions in order to bring them together for projects. The details come from earlier contact or from public professional sources such as company websites, commercial registers, trade media and LinkedIn: name, company, function, business e-mail address and phone number. The basis is Arm AG’s legitimate interest in professional exchange."),
+    ("Invitations and survey", "Arm AG occasionally invites these contacts by e-mail or LinkedIn, for example to the Swiss Alpine Hospitality Capital Pulse and to closed door roundtables. Invitations are sent without open or click tracking. Answers to a survey are used only for its evaluation and for invitations to the related events. Results are shared with participants in aggregated, anonymous form only; individual answers are not passed on."),
+    ("Service providers", "Contacts and survey answers are kept in HubSpot (HubSpot Ireland Ltd., data centre in the EU). E-mail invitations are sent via lemlist (lempire SAS, France). These providers process data on behalf of Arm AG. Some of them or their subcontractors may process data outside Switzerland and the EU, including in the United States; Arm AG chooses providers that offer adequate safeguards such as the EU standard contractual clauses."),
+    ("Objection", f"You can object to further messages at any time: a short reply to the e-mail, the unsubscribe link in it or a message to <a href=\"mailto:{MAIL}\">{MAIL}</a> is enough. Your address is then blocked for further invitations."),
+    ("Retention", "Data is kept as long as it is needed for these purposes or a business relationship exists, and is then deleted. On request it is deleted earlier."),
+    ("Your rights", f"Under the Swiss Federal Act on Data Protection (FADP) you may request information about your data, its correction or its deletion. Persons in the EU also have the rights under the GDPR, including the right to lodge a complaint with a supervisory authority. Please write to <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
+    ("Version", "29 November 2026"),
   ]),
 },
 "de": {
@@ -139,16 +151,37 @@ LEGAL = {
   ]),
   "privacy": ("Datenschutz", [
     ("Verantwortlich", f"Arm AG, Unterer Mattenweg 11, 3920 Zermatt, Schweiz, <a href=\"mailto:{MAIL}\">{MAIL}</a>"),
-    ("Diese Website", "Diese Website setzt keine Cookies, verwendet keine Analyse- oder Trackingwerkzeuge und lädt keine Schriften oder Inhalte von Dritten."),
+    ("Diese Website", "Diese Website setzt keine Cookies, verwendet keine Analyse- oder Trackingwerkzeuge und lädt keine Schriften oder Inhalte von Dritten. Auf den Seiten der Umfrage gehen die Antworten erst mit «Absenden» weg, direkt an den Formulardienst von HubSpot (siehe unten)."),
     ("Hosting", "Die Website liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um die Seite auszuliefern und zu schützen. Diese Daten können in den USA bearbeitet werden."),
     ("E-Mail und Telefon", "Wer schreibt oder anruft, dessen Angaben verwendet die Arm AG nur, um die Anfrage zu bearbeiten. Die E-Mails laufen über Microsoft 365. Ohne Einwilligung gehen keine Daten an Dritte, ausser das Gesetz verlangt es."),
-    ("Ihre Rechte", f"Nach dem Datenschutzgesetz (DSG) können Sie Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen. Schreiben Sie an <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
-    ("Stand", "November 2026"),
+    ("Geschäftskontakte", "Die Arm AG führt die beruflichen Kontaktdaten von Investoren, Family Offices, Betreibern, Eigentümern, Entwicklern und Institutionen, um sie für Projekte zusammenzubringen. Die Angaben stammen aus früherem Kontakt oder aus öffentlichen beruflichen Quellen wie Firmenwebsites, Handelsregister, Fachmedien und LinkedIn: Name, Firma, Funktion, geschäftliche E-Mail-Adresse und Telefonnummer. Grundlage ist das berechtigte Interesse der Arm AG am beruflichen Austausch."),
+    ("Einladungen und Umfrage", "Die Arm AG lädt diese Kontakte gelegentlich per E-Mail oder LinkedIn ein, zum Beispiel zum Swiss Alpine Hospitality Capital Pulse und zu Closed Door Roundtables. Die Einladungen gehen ohne Öffnungs- und Klickmessung hinaus. Antworten auf eine Umfrage dienen nur der Auswertung und der Einladung zu den zugehörigen Anlässen. Ergebnisse erhalten die Teilnehmenden nur zusammengefasst und anonym, einzelne Antworten gehen nicht weiter."),
+    ("Dienstleister", "Kontakte und Antworten liegen in HubSpot (HubSpot Ireland Ltd., Rechenzentrum in der EU). E-Mail-Einladungen gehen über lemlist (lempire SAS, Frankreich) hinaus. Diese Dienstleister bearbeiten die Daten im Auftrag der Arm AG. Einzelne von ihnen oder ihre Unterauftragnehmer können Daten ausserhalb der Schweiz und der EU bearbeiten, auch in den USA; die Arm AG wählt Dienstleister mit angemessenen Garantien wie den Standardvertragsklauseln der EU."),
+    ("Widerspruch", f"Weiteren Nachrichten können Sie jederzeit widersprechen: Es genügt eine kurze Antwort auf die E-Mail, der Abmeldelink darin oder eine Nachricht an <a href=\"mailto:{MAIL}\">{MAIL}</a>. Ihre Adresse wird dann für weitere Einladungen gesperrt."),
+    ("Aufbewahrung", "Die Daten bleiben so lange gespeichert, wie es für diese Zwecke nötig ist oder eine Geschäftsbeziehung besteht, und werden danach gelöscht. Auf Wunsch früher."),
+    ("Ihre Rechte", f"Nach dem Datenschutzgesetz (DSG) können Sie Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen. Personen in der EU haben zudem die Rechte nach der DSGVO, einschliesslich einer Beschwerde bei einer Aufsichtsbehörde. Schreiben Sie an <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
+    ("Stand", "29. November 2026"),
+  ]),
+},
+"fr": {
+  "privacy": ("Protection des données", [
+    ("Responsable", f"Arm AG, Unterer Mattenweg 11, 3920 Zermatt, Suisse, <a href=\"mailto:{MAIL}\">{MAIL}</a>"),
+    ("Ce site", "Ce site ne dépose aucun cookie, n'utilise aucun outil d'analyse ou de suivi et ne charge ni polices ni contenus de tiers. Sur les pages de l'enquête, les réponses ne partent qu'avec «Envoyer», directement vers le service de formulaires de HubSpot (voir plus bas)."),
+    ("Hébergement", "Le site est hébergé par GitHub Pages (GitHub Inc., Etats-Unis). Lors de l'appel d'une page, GitHub traite les données techniquement nécessaires comme l'adresse IP, l'heure et la page demandée, afin de livrer et de protéger le site. Ces données peuvent être traitées aux Etats-Unis."),
+    ("E-mail et téléphone", "Si vous écrivez ou appelez, Arm AG utilise vos données uniquement pour traiter votre demande. Les e-mails passent par Microsoft 365. Aucune donnée n'est transmise à des tiers sans votre accord, sauf si la loi l'exige."),
+    ("Contacts professionnels", "Arm AG gère les coordonnées professionnelles d'investisseurs, de family offices, d'exploitants, de propriétaires, de développeurs et d'institutions afin de les réunir autour de projets. Ces données proviennent d'un contact antérieur ou de sources professionnelles publiques comme les sites d'entreprises, le registre du commerce, la presse spécialisée et LinkedIn: nom, société, fonction, adresse e-mail et numéro de téléphone professionnels. La base est l'intérêt légitime d'Arm AG à l'échange professionnel."),
+    ("Invitations et enquête", "Arm AG invite parfois ces contacts par e-mail ou LinkedIn, par exemple au Swiss Alpine Hospitality Capital Pulse et à des Closed Door Roundtables. Les invitations partent sans mesure d'ouverture ni de clics. Les réponses à une enquête servent uniquement à son évaluation et à l'invitation aux événements correspondants. Les participants reçoivent les résultats sous forme agrégée et anonyme seulement; les réponses individuelles ne sont pas transmises."),
+    ("Prestataires", "Les contacts et les réponses sont conservés dans HubSpot (HubSpot Ireland Ltd., centre de données dans l'UE). Les invitations par e-mail partent via lemlist (lempire SAS, France). Ces prestataires traitent les données sur mandat d'Arm AG. Certains d'entre eux ou leurs sous-traitants peuvent traiter des données hors de Suisse et de l'UE, y compris aux Etats-Unis; Arm AG choisit des prestataires offrant des garanties adéquates comme les clauses contractuelles types de l'UE."),
+    ("Opposition", f"Vous pouvez vous opposer à tout moment à d'autres messages: une brève réponse à l'e-mail, le lien de désinscription qu'il contient ou un message à <a href=\"mailto:{MAIL}\">{MAIL}</a> suffit. Votre adresse est alors bloquée pour toute nouvelle invitation."),
+    ("Conservation", "Les données sont conservées aussi longtemps que nécessaire à ces fins ou tant qu'une relation d'affaires existe, puis supprimées. Sur demande, plus tôt."),
+    ("Vos droits", f"Selon la loi fédérale sur la protection des données (LPD), vous pouvez demander des renseignements sur vos données, leur rectification ou leur suppression. Les personnes dans l'UE disposent en outre des droits prévus par le RGPD, y compris celui de déposer une plainte auprès d'une autorité de contrôle. Ecrivez à <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
+    ("Version", "29 novembre 2026"),
   ]),
 },
 }
 LEGAL_PATH = {"en": {"imprint": "/legal-notice/", "privacy": "/privacy-policy/"},
-              "de": {"imprint": "/de/impressum/", "privacy": "/de/datenschutz/"}}
+              "de": {"imprint": "/de/impressum/", "privacy": "/de/datenschutz/"},
+              "fr": {"imprint": "/legal-notice/", "privacy": "/fr/protection-des-donnees/"}}
 
 def svg(name):
     return open(os.path.join(HERE, "assets", name)).read().strip()
@@ -180,7 +213,7 @@ def head(t, title, desc, path, alt_paths):
 <link rel="stylesheet" href="/style.css?v={CSS_V}">
 </head>
 <body>
-<a class="skip" href="#main">{'Skip to content' if t['lang']=='en' else 'Zum Inhalt'}</a>
+<a class="skip" href="#main">{ {'en':'Skip to content','de-CH':'Zum Inhalt'}.get(t['lang'],'Aller au contenu') }</a>
 """
 
 def header(t, nav=True, other=None, dark=False):
@@ -267,6 +300,7 @@ def legal(lang, kind):
     other_lang = "de" if lang == "en" else "en"
     other = LEGAL_PATH[other_lang][kind]
     alts = [("en", LEGAL_PATH["en"][kind]), ("de", LEGAL_PATH["de"][kind])]
+    if kind == "privacy": alts.append(("fr", LEGAL_PATH["fr"][kind]))
     body = "".join(f'<div class="grid row"><h2 class="row-h col-a">{E(h)}</h2><p class="col-b">{b}</p></div>' for h, b in blocks)
     return (head(t, f"{title} | ARM", f"{title}, Arm AG, Zermatt", path, alts).replace(
         '<meta property="og:type"', '<meta name="robots" content="noindex,follow">\n<meta property="og:type"', 1)
@@ -292,6 +326,199 @@ def notfound():
 </main>
 """ + footer(t, "en"))
 
+
+# Umfrage «Swiss Alpine Hospitality Capital Pulse 2027» (29.11.2026).
+# Die Seite sendet direkt an die bestehenden HubSpot-Formulare (Portal 147054666),
+# Feldnamen und Werte = HubSpot-Eigenschaften. Keine Cookies, kein Tracking-Skript.
+HS_PORTAL = "147054666"
+PULSE_FORMS = {"de": "deda8cc1-273c-4494-a484-f13e70b56f23",
+               "en": "75f5e69f-876f-402f-ad54-bef160a70949",
+               "fr": "196fc6a8-e2d4-4a8f-8482-32f1090d220e"}
+PULSE_PATHS = {"en": "/pulse/", "de": "/de/pulse/", "fr": "/fr/pulse/"}
+PULSE_VALUES = {
+  "pulse_2027_asset_types": ["operating_hotel", "hotel_project", "aparthotel_serviced_apartments", "branded_residences"],
+  "pulse_2027_regions": ["valais", "graubunden", "bernese_oberland", "central_switzerland", "lake_geneva_romandie", "ticino", "swiss_cities", "alps_abroad"],
+  "pulse_2027_equity_ticket": ["under_5m", "p_5_to_15m", "p_15_to_40m", "p_40_to_100m", "over_100m"],
+  "pulse_2027_structure": ["asset_deal", "share_deal", "lease_operation", "co_investment", "financing"],
+  "pulse_2027_barriers": ["prices", "no_operator", "lex_koller", "second_homes_act", "returns", "no_access", "other"],
+}
+PULSE = {
+"de": {
+  "path": "/de/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
+  "lead": "Fünf kurze Fragen, rund zwei Minuten. Die Auswertung erhalten nur Teilnehmende, Anfang 2027 folgen Closed Door Roundtables in Genf und Zürich. Einzelne Antworten bleiben vertraulich und werden nicht weitergegeben.",
+  "about": "Zu Ihnen", "req": "Pflichtfeld", "multi": "Mehrere Antworten möglich",
+  "f": {"firstname": "Vorname", "lastname": "Nachname", "email": "E-Mail", "company": "Firma"},
+  "q": [
+    ("pulse_2027_asset_types", "checkbox", "Welche Objektarten interessieren Sie in den nächsten 24 Monaten?",
+     ["Bestehendes Hotel in Betrieb", "Hotelprojekt", "Aparthotel, Serviced Apartments, bewirtschaftete Ferienwohnungen", "Branded Residences"]),
+    ("pulse_2027_regions", "checkbox", "In welchen Regionen?",
+     ["Wallis", "Graubünden", "Berner Oberland", "Zentralschweiz", "Genferseeregion / Romandie", "Tessin", "Schweizer Städte", "Alpen im Ausland"]),
+    ("pulse_2027_equity_ticket", "radio", "Anlagevolumen pro Objekt?",
+     ["Unter CHF 5 Mio.", "CHF 5 bis 15 Mio.", "CHF 15 bis 40 Mio.", "CHF 40 bis 100 Mio.", "Über CHF 100 Mio."]),
+    ("pulse_2027_structure", "checkbox", "Bevorzugte Struktur?",
+     ["Asset Deal", "Share Deal", "Pacht oder Betrieb", "Co-Investment", "Finanzierung"]),
+    ("pulse_2027_barriers", "checkbox", "Was hält Sie heute am meisten ab?",
+     ["Preise", "Kein passender Betreiber", "Lex Koller", "Zweitwohnungsgesetz", "Rendite", "Kein Zugang zu Objekten", "Anderes"]),
+  ],
+  "other": "Anderes oder Ergänzung (optional)",
+  "call": "Gerne ein kurzes Gespräch mit Roman Haller",
+  "note": "Ihre Angaben verwende ich nur für den Pulse und die Einladung zu den Roundtables. Ausgewertet wird anonym, nichts geht an Dritte. Möchten Sie nichts mehr von mir erhalten, genügt eine kurze Antwort auf meine Mail.",
+  "privacy_l": "Datenschutz",
+  "send": "Absenden", "sending": "Senden läuft",
+  "thanks_h": "Danke.",
+  "thanks": "Ihre Antworten sind angekommen. Die Auswertung schicke ich Ihnen Anfang 2027, zusammen mit der Einladung zu den Closed Door Roundtables in Genf und Zürich.",
+  "err_mail": "Bitte eine gültige E-Mail-Adresse angeben.",
+  "err": "Das hat nicht geklappt. Bitte nochmals versuchen oder direkt an rh@arm.swiss schreiben.",
+  "nojs": "Für das Absenden braucht diese Seite JavaScript. Sie können mir Ihre Antworten auch an rh@arm.swiss schreiben.",
+  "lang_name": "Deutsch",
+},
+"en": {
+  "path": "/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
+  "lead": "Five short questions, about two minutes. Results go to participants only, and Closed Door Roundtables in Geneva and Zurich follow in early 2027. Individual answers remain confidential and are not passed on.",
+  "about": "About you", "req": "required", "multi": "More than one answer possible",
+  "f": {"firstname": "First name", "lastname": "Last name", "email": "E-mail", "company": "Company"},
+  "q": [
+    ("pulse_2027_asset_types", "checkbox", "Which asset types interest you over the next 24 months?",
+     ["Operating hotel", "Hotel project", "Aparthotel, serviced apartments, managed holiday apartments", "Branded residences"]),
+    ("pulse_2027_regions", "checkbox", "Which regions?",
+     ["Valais", "Graubünden", "Bernese Oberland", "Central Switzerland", "Lake Geneva / Romandie", "Ticino", "Swiss cities", "Alps abroad"]),
+    ("pulse_2027_equity_ticket", "radio", "Investment volume per asset?",
+     ["Under CHF 5m", "CHF 5m to 15m", "CHF 15m to 40m", "CHF 40m to 100m", "Over CHF 100m"]),
+    ("pulse_2027_structure", "checkbox", "Preferred structure?",
+     ["Asset deal", "Share deal", "Lease or operation", "Co-investment", "Financing"]),
+    ("pulse_2027_barriers", "checkbox", "What holds you back most today?",
+     ["Prices", "No suitable operator", "Lex Koller", "Second Homes Act", "Returns", "No access to assets", "Other"]),
+  ],
+  "other": "Other or comment (optional)",
+  "call": "I would welcome a short call with Roman Haller",
+  "note": "I use your details only for the Pulse and the invitation to the roundtables. Answers are evaluated anonymously and nothing goes to third parties. If you would rather not hear from me again, a short reply to my e-mail is enough.",
+  "privacy_l": "Privacy policy",
+  "send": "Send", "sending": "Sending",
+  "thanks_h": "Thank you.",
+  "thanks": "Your answers have arrived. I will send you the results in early 2027, together with the invitation to the Closed Door Roundtables in Geneva and Zurich.",
+  "err_mail": "Please enter a valid e-mail address.",
+  "err": "That did not work. Please try again or write to rh@arm.swiss.",
+  "nojs": "This page needs JavaScript to send your answers. You can also write them to me at rh@arm.swiss.",
+  "lang_name": "English",
+},
+"fr": {
+  "path": "/fr/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
+  "lead": "Cinq questions courtes, environ deux minutes. Seuls les participants reçoivent l'évaluation, et des Closed Door Roundtables suivront début 2027 à Genève et Zurich. Les réponses individuelles restent confidentielles et ne sont pas transmises.",
+  "about": "Vous", "req": "obligatoire", "multi": "Plusieurs réponses possibles",
+  "f": {"firstname": "Prénom", "lastname": "Nom", "email": "E-mail", "company": "Société"},
+  "q": [
+    ("pulse_2027_asset_types", "checkbox", "Quels types d'objets vous intéressent ces 24 prochains mois?",
+     ["Hôtel en exploitation", "Projet hôtelier", "Aparthotel, appartements avec services, appartements de vacances gérés", "Branded residences"]),
+    ("pulse_2027_regions", "checkbox", "Dans quelles régions?",
+     ["Valais", "Grisons", "Oberland bernois", "Suisse centrale", "Région lémanique / Romandie", "Tessin", "Villes suisses", "Alpes à l'étranger"]),
+    ("pulse_2027_equity_ticket", "radio", "Volume d'investissement par objet?",
+     ["Moins de CHF 5 mio", "CHF 5 à 15 mio", "CHF 15 à 40 mio", "CHF 40 à 100 mio", "Plus de CHF 100 mio"]),
+    ("pulse_2027_structure", "checkbox", "Structure préférée?",
+     ["Asset deal", "Share deal", "Bail ou exploitation", "Co-investissement", "Financement"]),
+    ("pulse_2027_barriers", "checkbox", "Qu'est-ce qui vous retient le plus aujourd'hui?",
+     ["Prix", "Pas d'exploitant adéquat", "Lex Koller", "Loi sur les résidences secondaires", "Rendement", "Pas d'accès aux objets", "Autre"]),
+  ],
+  "other": "Autre ou commentaire (facultatif)",
+  "call": "Je souhaite un bref entretien avec Roman Haller",
+  "note": "J'utilise vos données uniquement pour le Pulse et l'invitation aux roundtables. L'évaluation est anonyme, rien n'est transmis à des tiers. Si vous ne souhaitez plus recevoir de messages de ma part, une brève réponse à mon e-mail suffit.",
+  "privacy_l": "Protection des données",
+  "send": "Envoyer", "sending": "Envoi en cours",
+  "thanks_h": "Merci.",
+  "thanks": "Vos réponses sont bien arrivées. Je vous envoie l'évaluation début 2027, avec l'invitation aux Closed Door Roundtables à Genève et Zurich.",
+  "err_mail": "Merci d'indiquer une adresse e-mail valide.",
+  "err": "L'envoi n'a pas abouti. Merci de réessayer ou de m'écrire à rh@arm.swiss.",
+  "nojs": "Cette page a besoin de JavaScript pour l'envoi. Vous pouvez aussi m'écrire vos réponses à rh@arm.swiss.",
+  "lang_name": "Français",
+},
+}
+
+PULSE_JS = """<script>
+(function(){
+var f=document.getElementById('pulse');if(!f)return;
+var st=document.getElementById('pulse-status'),btn=f.querySelector('button[type=submit]'),done=document.getElementById('pulse-done');
+f.addEventListener('submit',function(e){
+ e.preventDefault();st.textContent='';
+ var m=f.elements.email;
+ if(!m.value||!m.checkValidity()){st.textContent=f.dataset.errMail;m.focus();return;}
+ var fields=[],seen={};
+ Array.prototype.forEach.call(f.elements,function(el){
+  if(!el.name||el.type==='submit'||seen[el.name])return;
+  if(el.type==='checkbox'&&el.dataset.single){if(el.checked)fields.push({objectTypeId:'0-1',name:el.name,value:'true'});seen[el.name]=1;return;}
+  if(el.type==='checkbox'||el.type==='radio'){
+   seen[el.name]=1;
+   var v=Array.prototype.filter.call(f.querySelectorAll('input[name="'+el.name+'"]'),function(x){return x.checked;}).map(function(x){return x.value;});
+   if(v.length)fields.push({objectTypeId:'0-1',name:el.name,value:v.join(';')});return;}
+  seen[el.name]=1;var t=el.value.trim();if(t)fields.push({objectTypeId:'0-1',name:el.name,value:t});
+ });
+ btn.disabled=true;var lbl=btn.textContent;btn.textContent=f.dataset.sending;
+ fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href.split('?')[0],pageName:document.title}})})
+ .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+ .then(function(x){
+  if(x.ok){f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
+  var bad=x.j&&x.j.errors&&x.j.errors.some(function(er){return /EMAIL/.test(er.errorType||'');});
+  st.textContent=bad?f.dataset.errMail:f.dataset.err;btn.disabled=false;btn.textContent=lbl;
+ })
+ .catch(function(){st.textContent=f.dataset.err;btn.disabled=false;btn.textContent=lbl;});
+});
+})();
+</script>
+"""
+
+def pulse(lang):
+    t = T[lang]; P = PULSE[lang]
+    path = P["path"]
+    alts = [(l, PULSE_PATHS[l]) for l in ("en", "de", "fr")]
+    langs = "".join(
+        f'<a class="lang{" on" if l == lang else ""}" href="{PULSE_PATHS[l]}" hreflang="{l}" lang="{l}" title="{PULSE[l]["lang_name"]}"'
+        + (' aria-current="page"' if l == lang else '') + f'>{l.upper()}</a>'
+        for l in ("de", "en", "fr"))
+    hdr = f"""<header class="top"><div class="wrap top-in">
+<a class="mark" href="{t['path']}" aria-label="{E(t['home'])}">{svg('monogramm.svg')}</a>
+<nav class="nav nav-langs" aria-label="Language">{langs}</nav>
+</div></header>
+"""
+    def inp(name, typ="text", req=False, ac=""):
+        lab = P["f"][name] + (f' <span class="req">({P["req"]})</span>' if req else "")
+        return (f'<label class="fld"><span class="fld-l">{lab}</span>'
+                f'<input type="{typ}" name="{name}"' + (' required' if req else '') + (f' autocomplete="{ac}"' if ac else '') + '></label>')
+    rows = [f"""<div class="grid q" role="group" aria-labelledby="q0"><h2 id="q0" class="q-h col-a">{E(P['about'])}</h2>
+<div class="col-b fields-2">{inp('firstname', ac='given-name')}{inp('lastname', ac='family-name')}{inp('email', 'email', True, 'email')}{inp('company', ac='organization')}</div></div>"""]
+    for i, (name, kind, q, labels) in enumerate(P["q"], 1):
+        vals = PULSE_VALUES[name]
+        opts = "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{v}"><span>{E(l)}</span></label>' for v, l in zip(vals, labels))
+        hint = f'<span class="q-hint">{E(P["multi"])}</span>' if kind == "checkbox" else ""
+        extra = ""
+        if name == "pulse_2027_barriers":
+            extra = f'<label class="fld fld-wide"><span class="fld-l">{E(P["other"])}</span><textarea name="pulse_2027_barriers_other" rows="3"></textarea></label>'
+        rows.append(f'<div class="grid q" role="group" aria-labelledby="q{i}"><h2 id="q{i}" class="q-h col-a"><span class="q-n">{i}</span>{E(q)}{hint}</h2>'
+                    f'<div class="col-b opts">{opts}{extra}</div></div>')
+    rows.append(f'<div class="grid q"><div class="col-b"><label class="opt opt-call"><input type="checkbox" name="pulse_2027_call_requested" value="true" data-single="1"><span>{E(P["call"])}</span></label></div></div>')
+    action = f"https://api.hsforms.com/submissions/v3/integration/submit/{HS_PORTAL}/{PULSE_FORMS[lang]}"
+    priv = LEGAL_PATH[lang]["privacy"]
+    form = (f'<form id="pulse" class="pulse" action="{action}" method="post" novalidate '
+            f'data-err="{E(P["err"])}" data-err-mail="{E(P["err_mail"])}" data-sending="{E(P["sending"])}">'
+            + "".join(rows) +
+            f"""<div class="grid q q-last"><div class="col-b">
+<p class="p-note">{E(P['note'])} <a href="{priv}">{E(P['privacy_l'])}</a></p>
+<button type="submit" class="btn">{E(P['send'])}</button>
+<p id="pulse-status" class="p-status" role="alert" aria-live="assertive"></p>
+<noscript><p class="p-status">{E(P['nojs'])}</p></noscript>
+</div></div></form>""")
+    done = f"""<div id="pulse-done" class="pulse-done" hidden tabindex="-1"><div class="grid"><div class="col-b">
+<h2 class="h2">{E(P['thanks_h'])}</h2><p class="done-t">{E(P['thanks'])}</p><p class="done-s">Roman Haller<br>ARM – Private Office</p>
+</div></div></div>"""
+    h = head(t, f"{P['title']} | ARM", P["lead"], path, alts).replace(
+        '<meta property="og:type"', '<meta name="robots" content="noindex,nofollow">\n<meta property="og:type"', 1)
+    return (h + hdr + f"""<main id="main">
+<section class="page-head"><div class="wrap">
+<h1 class="pulse-h1">{E(P['title'])}</h1>
+<p class="sub-l">{E(P['lead'])}</p>
+</div></section>
+<section class="pulse-s"><div class="wrap">{form}{done}</div></section>
+</main>
+""" + PULSE_JS + footer(t, lang))
+
+
 def write(rel, s, relative=True):
     # Root-relative Pfade in relative umschreiben, damit die Seite auch unter
     # roman-73-hub.github.io/arm.swiss/ (Vorschau) und unter www.arm.swiss läuft.
@@ -310,6 +537,9 @@ def main():
     for lang in ("en", "de"):
         for kind in ("imprint", "privacy"):
             write(LEGAL_PATH[lang][kind], legal(lang, kind))
+    write(LEGAL_PATH["fr"]["privacy"], legal("fr", "privacy"))
+    for lang in ("en", "de", "fr"):
+        write(PULSE[lang]["path"], pulse(lang))
     write("/404.html", notfound(), relative=False)
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(HERE, "assets", "favicon.svg"), os.path.join(OUT, "favicon.svg"))

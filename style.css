@@ -125,3 +125,37 @@ a:hover{text-decoration-thickness:2px}
   .field{padding-right:0}
 }
 @media print{.hero{min-height:auto;background:none;color:var(--s100)}.origin{background:none;color:var(--s100)}.nav{display:none}}
+
+/* Umfrage Pulse 2027: gleiches Raster wie die Rechtsseiten, Frage links, Antworten rechts.
+   Keine Boxen: Eingabefelder nur mit Haarlinie unten, Auswahl mit Systemfeldern in Schwarz 100. */
+.nav-langs a.lang{color:var(--g70);font-weight:400}
+.nav-langs a.lang.on{color:var(--s100);font-weight:700}
+.pulse-h1{max-width:18em;line-height:1.15}
+.pulse-s{padding-bottom:var(--sp)}
+.pulse{margin:0}
+.q{padding:clamp(32px,3.5vw,48px) 0;border-top:.5px solid var(--g30)}
+.q-last{border-top:0;padding-top:clamp(24px,3vw,40px)}
+.q-h{font-size:var(--t-m);line-height:1.4}
+.q-n{display:block;color:var(--g70);font-weight:400;margin-bottom:8px}
+.q-hint{display:block;color:var(--g70);font-weight:400;font-size:var(--t-s);margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:14px}
+.opt{display:flex;gap:14px;align-items:flex-start;cursor:pointer;max-width:34em}
+.opt input{accent-color:var(--s100);width:18px;height:18px;margin:4px 0 0;flex:0 0 auto}
+.fields-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);row-gap:28px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld-wide{margin-top:16px;max-width:34em}
+.fld-l{font-size:var(--t-s);color:var(--g70)}
+.req{color:var(--g70)}
+.fld input,.fld textarea{font:inherit;color:var(--s100);background:transparent;border:0;border-bottom:1px solid var(--g30);border-radius:0;padding:6px 0;width:100%;-webkit-appearance:none;appearance:none}
+.fld textarea{resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--s100)}
+.p-note{font-size:var(--t-s);color:var(--g70);max-width:34em;margin-bottom:32px}
+.btn{font:700 var(--t-m)/1 var(--f);color:#fff;background:var(--s100);border:0;border-radius:0;padding:18px 40px;cursor:pointer}
+.btn:hover{background:#000}
+.btn:disabled{background:var(--g70);cursor:default}
+.p-status{margin-top:20px;font-size:var(--t-s);color:var(--s100);font-weight:700;min-height:1em}
+.pulse-done{padding-top:clamp(32px,3.5vw,48px);border-top:.5px solid var(--g30);outline:none}
+.done-t{font-size:var(--t-l);line-height:1.45;margin-top:24px;max-width:26em}
+.done-s{margin-top:32px;color:var(--g70)}
+@media (max-width:1024px){.q .col-a{margin-bottom:24px}}
+@media (max-width:640px){.fields-2{grid-template-columns:1fr}}
