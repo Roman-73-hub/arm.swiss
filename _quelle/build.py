@@ -346,7 +346,7 @@ PULSE_VALUES = {
 PULSE = {
 "de": {
   "path": "/de/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Fünf kurze Fragen, rund zwei Minuten. Die Auswertung erhalten nur Teilnehmende, Anfang 2027 folgen Closed Door Roundtables in Genf und Zürich. Einzelne Antworten bleiben vertraulich und werden nicht weitergegeben.",
+  "lead": "Fünf kurze Fragen, rund zwei Minuten. Die Auswertung erhalten nur die Teilnehmenden, einzelne Antworten bleiben vertraulich und werden nicht weitergegeben. Anfang 2027 lade ich wieder zu Closed Door Roundtables für Family Offices und Investoren ein, in Genf und Zürich, je rund zehn Personen. Wer dabei sein möchte, kann das unten ankreuzen.",
   "about": "Zu Ihnen", "req": "Pflichtfeld", "multi": "Mehrere Antworten möglich",
   "f": {"firstname": "Vorname", "lastname": "Nachname", "email": "E-Mail", "company": "Firma"},
   "q": [
@@ -367,7 +367,9 @@ PULSE = {
   "privacy_l": "Datenschutz",
   "send": "Absenden", "sending": "Senden läuft",
   "thanks_h": "Danke.",
-  "thanks": "Ihre Antworten sind angekommen. Die Auswertung schicke ich Ihnen Anfang 2027, zusammen mit der Einladung zu den Closed Door Roundtables in Genf und Zürich.",
+  "thanks": "Ihre Antworten sind angekommen. Die Auswertung schicke ich Ihnen Anfang 2027.",
+  "rt": "Ich möchte zu einem Closed Door Roundtable eingeladen werden",
+  "rt_done": "Die Einladung zum Closed Door Roundtable folgt separat.",
   "err_mail": "Bitte eine gültige E-Mail-Adresse angeben.",
   "err": "Das hat nicht geklappt. Bitte nochmals versuchen oder direkt an rh@arm.swiss schreiben.",
   "nojs": "Für das Absenden braucht diese Seite JavaScript. Sie können mir Ihre Antworten auch an rh@arm.swiss schreiben.",
@@ -377,7 +379,7 @@ PULSE = {
 },
 "en": {
   "path": "/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Five short questions, about two minutes. Results go to participants only, and Closed Door Roundtables in Geneva and Zurich follow in early 2027. Individual answers remain confidential and are not passed on.",
+  "lead": "Five short questions, about two minutes. Only participants receive the results, and individual answers remain confidential and are not passed on. In early 2027 I am again hosting Closed Door Roundtables for family offices and investors in Geneva and Zurich, each with around ten people. If you would like to join, tick the box below.",
   "about": "About you", "req": "required", "multi": "More than one answer possible",
   "f": {"firstname": "First name", "lastname": "Last name", "email": "E-mail", "company": "Company"},
   "q": [
@@ -398,7 +400,9 @@ PULSE = {
   "privacy_l": "Privacy policy",
   "send": "Send", "sending": "Sending",
   "thanks_h": "Thank you.",
-  "thanks": "Your answers have arrived. I will send you the results in early 2027, together with the invitation to the Closed Door Roundtables in Geneva and Zurich.",
+  "thanks": "Your answers have arrived. I will send you the results in early 2027.",
+  "rt": "I would like to be invited to a Closed Door Roundtable",
+  "rt_done": "The invitation to the Closed Door Roundtable will follow separately.",
   "err_mail": "Please enter a valid e-mail address.",
   "err": "That did not work. Please try again or write to rh@arm.swiss.",
   "nojs": "This page needs JavaScript to send your answers. You can also write them to me at rh@arm.swiss.",
@@ -408,7 +412,7 @@ PULSE = {
 },
 "fr": {
   "path": "/fr/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Cinq questions courtes, environ deux minutes. Seuls les participants reçoivent l'évaluation, et des Closed Door Roundtables suivront début 2027 à Genève et Zurich. Les réponses individuelles restent confidentielles et ne sont pas transmises.",
+  "lead": "Cinq questions courtes, environ deux minutes. Seuls les participants reçoivent les résultats, et les réponses individuelles restent confidentielles et ne sont pas transmises. Début 2027, j'organise à nouveau des Closed Door Roundtables pour family offices et investisseurs à Genève et à Zurich, avec une dizaine de personnes chacun. Si vous souhaitez y participer, cochez la case ci-dessous.",
   "about": "Vous", "req": "obligatoire", "multi": "Plusieurs réponses possibles",
   "f": {"firstname": "Prénom", "lastname": "Nom", "email": "E-mail", "company": "Société"},
   "q": [
@@ -429,7 +433,9 @@ PULSE = {
   "privacy_l": "Protection des données",
   "send": "Envoyer", "sending": "Envoi en cours",
   "thanks_h": "Merci.",
-  "thanks": "Vos réponses sont bien arrivées. Je vous envoie l'évaluation début 2027, avec l'invitation aux Closed Door Roundtables à Genève et Zurich.",
+  "thanks": "Vos réponses sont bien arrivées. Je vous envoie les résultats début 2027.",
+  "rt": "Je souhaite être invité à un Closed Door Roundtable",
+  "rt_done": "L'invitation au Closed Door Roundtable suivra séparément.",
   "err_mail": "Merci d'indiquer une adresse e-mail valide.",
   "err": "L'envoi n'a pas abouti. Merci de réessayer ou de m'écrire à rh@arm.swiss.",
   "nojs": "Cette page a besoin de JavaScript pour l'envoi. Vous pouvez aussi m'écrire vos réponses à rh@arm.swiss.",
@@ -461,7 +467,7 @@ f.addEventListener('submit',function(e){
  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href.split('?')[0],pageName:document.title}})})
  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
  .then(function(x){
-  if(x.ok){var c=f.elements.pulse_2027_call_requested;if(c&&c.checked){document.getElementById('pulse-book').hidden=false;}f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
+  if(x.ok){var c=f.elements.pulse_2027_call_requested;if(c&&c.checked){document.getElementById('pulse-book').hidden=false;}var t=f.elements.pulse_2027_roundtable_interest;if(t&&t.checked){document.getElementById('pulse-rt').hidden=false;}f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
   var bad=x.j&&x.j.errors&&x.j.errors.some(function(er){return /EMAIL/.test(er.errorType||'');});
   st.textContent=bad?f.dataset.errMail:f.dataset.err;btn.disabled=false;btn.textContent=lbl;
  })
@@ -499,7 +505,7 @@ def pulse(lang):
             extra = f'<label class="fld fld-wide"><span class="fld-l">{E(P["other"])}</span><textarea name="pulse_2027_barriers_other" rows="3"></textarea></label>'
         rows.append(f'<div class="grid q" role="group" aria-labelledby="q{i}"><h2 id="q{i}" class="q-h col-a"><span class="q-n">{i}</span>{E(q)}{hint}</h2>'
                     f'<div class="col-b opts">{opts}{extra}</div></div>')
-    rows.append(f'<div class="grid q"><div class="col-b"><label class="opt opt-call"><input type="checkbox" name="pulse_2027_call_requested" value="true" data-single="1"><span>{E(P["call"])}</span></label></div></div>')
+    rows.append(f'<div class="grid q"><div class="col-b"><label class="opt opt-call"><input type="checkbox" name="pulse_2027_call_requested" value="true" data-single="1"><span>{E(P["call"])}</span></label><label class="opt opt-call"><input type="checkbox" name="pulse_2027_roundtable_interest" value="true" data-single="1"><span>{E(P["rt"])}</span></label></div></div>')
     action = f"https://api.hsforms.com/submissions/v3/integration/submit/{HS_PORTAL}/{PULSE_FORMS[lang]}"
     priv = LEGAL_PATH[lang]["privacy"]
     form = (f'<form id="pulse" class="pulse" action="{action}" method="post" novalidate '
@@ -513,6 +519,7 @@ def pulse(lang):
 </div></div></form>""")
     done = f"""<div id="pulse-done" class="pulse-done" hidden tabindex="-1"><div class="grid"><div class="col-b">
 <h2 class="h2">{E(P['thanks_h'])}</h2><p class="done-t">{E(P['thanks'])}</p>
+<p id="pulse-rt" class="done-t" hidden>{E(P['rt_done'])}</p>
 <div id="pulse-book" class="pulse-book" hidden><p class="done-t">{E(P['book'])}</p><p><a class="btn btn-link" href="{PULSE_MEETING}" target="_blank" rel="noopener">{E(P['book_b'])}</a></p></div>
 <p class="done-s">Roman Haller<br>ARM – Private Office</p>
 </div></div></div>"""
