@@ -6,7 +6,7 @@ import os, sys, html, json, shutil, urllib.parse
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/arm/site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.arm.swiss"
-CSS_V = "5"
+CSS_V = "6"
 E = html.escape
 
 ADDR = "Arm AG · Unterer Mattenweg 11 · 3920 Zermatt"
@@ -134,7 +134,7 @@ LEGAL = {
     ("E-mail and phone", "If you write or call, Arm AG uses your details only to handle your enquiry. E-mail is provided by Microsoft 365. Data is not passed on to third parties without your consent unless the law requires it."),
     ("Business contacts", "Arm AG keeps the professional contact details of investors, family offices, operators, owners, developers and institutions in order to bring them together for projects. The details come from earlier contact or from public professional sources such as company websites, commercial registers, trade media and LinkedIn: name, company, function, business e-mail address and phone number. The basis is Arm AG’s legitimate interest in professional exchange."),
     ("Invitations and survey", "Arm AG occasionally invites these contacts by e-mail or LinkedIn, for example to the Swiss Alpine Hospitality Capital Pulse and to closed door roundtables. Invitations are sent without open or click tracking. Answers to a survey are used only for its evaluation and for invitations to the related events. Results are shared with participants in aggregated, anonymous form only; individual answers are not passed on."),
-    ("Service providers", "Contacts and survey answers are kept in HubSpot (HubSpot Ireland Ltd., data centre in the EU). E-mail invitations are sent via lemlist (lempire SAS, France). These providers process data on behalf of Arm AG. Some of them or their subcontractors may process data outside Switzerland and the EU, including in the United States; Arm AG chooses providers that offer adequate safeguards such as the EU standard contractual clauses."),
+    ("Service providers", "Contacts and survey answers are kept in HubSpot (HubSpot Ireland Ltd., data centre in the EU). E-mail invitations are sent via lemlist (lempire SAS, France). Anyone who books a call does so on a HubSpot Meetings page; the appointment then goes to Arm AG’s Microsoft 365 calendar. These providers process data on behalf of Arm AG. Some of them or their subcontractors may process data outside Switzerland and the EU, including in the United States; Arm AG chooses providers that offer adequate safeguards such as the EU standard contractual clauses."),
     ("Objection", f"You can object to further messages at any time: a short reply to the e-mail, the unsubscribe link in it or a message to <a href=\"mailto:{MAIL}\">{MAIL}</a> is enough. Your address is then blocked for further invitations."),
     ("Retention", "Data is kept as long as it is needed for these purposes or a business relationship exists, and is then deleted. On request it is deleted earlier."),
     ("Your rights", f"Under the Swiss Federal Act on Data Protection (FADP) you may request information about your data, its correction or its deletion. Persons in the EU also have the rights under the GDPR, including the right to lodge a complaint with a supervisory authority. Please write to <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
@@ -156,7 +156,7 @@ LEGAL = {
     ("E-Mail und Telefon", "Wer schreibt oder anruft, dessen Angaben verwendet die Arm AG nur, um die Anfrage zu bearbeiten. Die E-Mails laufen über Microsoft 365. Ohne Einwilligung gehen keine Daten an Dritte, ausser das Gesetz verlangt es."),
     ("Geschäftskontakte", "Die Arm AG führt die beruflichen Kontaktdaten von Investoren, Family Offices, Betreibern, Eigentümern, Entwicklern und Institutionen, um sie für Projekte zusammenzubringen. Die Angaben stammen aus früherem Kontakt oder aus öffentlichen beruflichen Quellen wie Firmenwebsites, Handelsregister, Fachmedien und LinkedIn: Name, Firma, Funktion, geschäftliche E-Mail-Adresse und Telefonnummer. Grundlage ist das berechtigte Interesse der Arm AG am beruflichen Austausch."),
     ("Einladungen und Umfrage", "Die Arm AG lädt diese Kontakte gelegentlich per E-Mail oder LinkedIn ein, zum Beispiel zum Swiss Alpine Hospitality Capital Pulse und zu Closed Door Roundtables. Die Einladungen gehen ohne Öffnungs- und Klickmessung hinaus. Antworten auf eine Umfrage dienen nur der Auswertung und der Einladung zu den zugehörigen Anlässen. Ergebnisse erhalten die Teilnehmenden nur zusammengefasst und anonym, einzelne Antworten gehen nicht weiter."),
-    ("Dienstleister", "Kontakte und Antworten liegen in HubSpot (HubSpot Ireland Ltd., Rechenzentrum in der EU). E-Mail-Einladungen gehen über lemlist (lempire SAS, Frankreich) hinaus. Diese Dienstleister bearbeiten die Daten im Auftrag der Arm AG. Einzelne von ihnen oder ihre Unterauftragnehmer können Daten ausserhalb der Schweiz und der EU bearbeiten, auch in den USA; die Arm AG wählt Dienstleister mit angemessenen Garantien wie den Standardvertragsklauseln der EU."),
+    ("Dienstleister", "Kontakte und Antworten liegen in HubSpot (HubSpot Ireland Ltd., Rechenzentrum in der EU). E-Mail-Einladungen gehen über lemlist (lempire SAS, Frankreich) hinaus. Wer ein Gespräch bucht, tut das auf einer Seite von HubSpot Meetings; der Termin geht danach in den Kalender der Arm AG bei Microsoft 365. Diese Dienstleister bearbeiten die Daten im Auftrag der Arm AG. Einzelne von ihnen oder ihre Unterauftragnehmer können Daten ausserhalb der Schweiz und der EU bearbeiten, auch in den USA; die Arm AG wählt Dienstleister mit angemessenen Garantien wie den Standardvertragsklauseln der EU."),
     ("Widerspruch", f"Weiteren Nachrichten können Sie jederzeit widersprechen: Es genügt eine kurze Antwort auf die E-Mail, der Abmeldelink darin oder eine Nachricht an <a href=\"mailto:{MAIL}\">{MAIL}</a>. Ihre Adresse wird dann für weitere Einladungen gesperrt."),
     ("Aufbewahrung", "Die Daten bleiben so lange gespeichert, wie es für diese Zwecke nötig ist oder eine Geschäftsbeziehung besteht, und werden danach gelöscht. Auf Wunsch früher."),
     ("Ihre Rechte", f"Nach dem Datenschutzgesetz (DSG) können Sie Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen. Personen in der EU haben zudem die Rechte nach der DSGVO, einschliesslich einer Beschwerde bei einer Aufsichtsbehörde. Schreiben Sie an <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
@@ -171,7 +171,7 @@ LEGAL = {
     ("E-mail et téléphone", "Si vous écrivez ou appelez, Arm AG utilise vos données uniquement pour traiter votre demande. Les e-mails passent par Microsoft 365. Aucune donnée n'est transmise à des tiers sans votre accord, sauf si la loi l'exige."),
     ("Contacts professionnels", "Arm AG gère les coordonnées professionnelles d'investisseurs, de family offices, d'exploitants, de propriétaires, de développeurs et d'institutions afin de les réunir autour de projets. Ces données proviennent d'un contact antérieur ou de sources professionnelles publiques comme les sites d'entreprises, le registre du commerce, la presse spécialisée et LinkedIn: nom, société, fonction, adresse e-mail et numéro de téléphone professionnels. La base est l'intérêt légitime d'Arm AG à l'échange professionnel."),
     ("Invitations et enquête", "Arm AG invite parfois ces contacts par e-mail ou LinkedIn, par exemple au Swiss Alpine Hospitality Capital Pulse et à des Closed Door Roundtables. Les invitations partent sans mesure d'ouverture ni de clics. Les réponses à une enquête servent uniquement à son évaluation et à l'invitation aux événements correspondants. Les participants reçoivent les résultats sous forme agrégée et anonyme seulement; les réponses individuelles ne sont pas transmises."),
-    ("Prestataires", "Les contacts et les réponses sont conservés dans HubSpot (HubSpot Ireland Ltd., centre de données dans l'UE). Les invitations par e-mail partent via lemlist (lempire SAS, France). Ces prestataires traitent les données sur mandat d'Arm AG. Certains d'entre eux ou leurs sous-traitants peuvent traiter des données hors de Suisse et de l'UE, y compris aux Etats-Unis; Arm AG choisit des prestataires offrant des garanties adéquates comme les clauses contractuelles types de l'UE."),
+    ("Prestataires", "Les contacts et les réponses sont conservés dans HubSpot (HubSpot Ireland Ltd., centre de données dans l'UE). Les invitations par e-mail partent via lemlist (lempire SAS, France). Qui réserve un entretien le fait sur une page HubSpot Meetings; le rendez-vous est ensuite inscrit dans l'agenda Microsoft 365 d'Arm AG. Ces prestataires traitent les données sur mandat d'Arm AG. Certains d'entre eux ou leurs sous-traitants peuvent traiter des données hors de Suisse et de l'UE, y compris aux Etats-Unis; Arm AG choisit des prestataires offrant des garanties adéquates comme les clauses contractuelles types de l'UE."),
     ("Opposition", f"Vous pouvez vous opposer à tout moment à d'autres messages: une brève réponse à l'e-mail, le lien de désinscription qu'il contient ou un message à <a href=\"mailto:{MAIL}\">{MAIL}</a> suffit. Votre adresse est alors bloquée pour toute nouvelle invitation."),
     ("Conservation", "Les données sont conservées aussi longtemps que nécessaire à ces fins ou tant qu'une relation d'affaires existe, puis supprimées. Sur demande, plus tôt."),
     ("Vos droits", f"Selon la loi fédérale sur la protection des données (LPD), vous pouvez demander des renseignements sur vos données, leur rectification ou leur suppression. Les personnes dans l'UE disposent en outre des droits prévus par le RGPD, y compris celui de déposer une plainte auprès d'une autorité de contrôle. Ecrivez à <a href=\"mailto:{MAIL}\">{MAIL}</a>."),
@@ -334,6 +334,7 @@ HS_PORTAL = "147054666"
 PULSE_FORMS = {"de": "deda8cc1-273c-4494-a484-f13e70b56f23",
                "en": "75f5e69f-876f-402f-ad54-bef160a70949",
                "fr": "196fc6a8-e2d4-4a8f-8482-32f1090d220e"}
+PULSE_MEETING = "https://meetings-eu1.hubspot.com/roman-haller/pulse-2027-20-minuten"
 PULSE_PATHS = {"en": "/pulse/", "de": "/de/pulse/", "fr": "/fr/pulse/"}
 PULSE_VALUES = {
   "pulse_2027_asset_types": ["operating_hotel", "hotel_project", "aparthotel_serviced_apartments", "branded_residences"],
@@ -370,6 +371,8 @@ PULSE = {
   "err_mail": "Bitte eine gültige E-Mail-Adresse angeben.",
   "err": "Das hat nicht geklappt. Bitte nochmals versuchen oder direkt an rh@arm.swiss schreiben.",
   "nojs": "Für das Absenden braucht diese Seite JavaScript. Sie können mir Ihre Antworten auch an rh@arm.swiss schreiben.",
+  "book": "Sie möchten ein kurzes Gespräch. Wählen Sie direkt einen Termin, 20 Minuten per Teams.",
+  "book_b": "Termin wählen",
   "lang_name": "Deutsch",
 },
 "en": {
@@ -399,6 +402,8 @@ PULSE = {
   "err_mail": "Please enter a valid e-mail address.",
   "err": "That did not work. Please try again or write to rh@arm.swiss.",
   "nojs": "This page needs JavaScript to send your answers. You can also write them to me at rh@arm.swiss.",
+  "book": "You would like a short call. Choose a time directly, 20 minutes on Teams.",
+  "book_b": "Choose a time",
   "lang_name": "English",
 },
 "fr": {
@@ -428,6 +433,8 @@ PULSE = {
   "err_mail": "Merci d'indiquer une adresse e-mail valide.",
   "err": "L'envoi n'a pas abouti. Merci de réessayer ou de m'écrire à rh@arm.swiss.",
   "nojs": "Cette page a besoin de JavaScript pour l'envoi. Vous pouvez aussi m'écrire vos réponses à rh@arm.swiss.",
+  "book": "Vous souhaitez un bref entretien. Choisissez directement un créneau, 20 minutes sur Teams.",
+  "book_b": "Choisir un créneau",
   "lang_name": "Français",
 },
 }
@@ -454,7 +461,7 @@ f.addEventListener('submit',function(e){
  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href.split('?')[0],pageName:document.title}})})
  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
  .then(function(x){
-  if(x.ok){f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
+  if(x.ok){var c=f.elements.pulse_2027_call_requested;if(c&&c.checked){document.getElementById('pulse-book').hidden=false;}f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
   var bad=x.j&&x.j.errors&&x.j.errors.some(function(er){return /EMAIL/.test(er.errorType||'');});
   st.textContent=bad?f.dataset.errMail:f.dataset.err;btn.disabled=false;btn.textContent=lbl;
  })
@@ -505,7 +512,9 @@ def pulse(lang):
 <noscript><p class="p-status">{E(P['nojs'])}</p></noscript>
 </div></div></form>""")
     done = f"""<div id="pulse-done" class="pulse-done" hidden tabindex="-1"><div class="grid"><div class="col-b">
-<h2 class="h2">{E(P['thanks_h'])}</h2><p class="done-t">{E(P['thanks'])}</p><p class="done-s">Roman Haller<br>ARM – Private Office</p>
+<h2 class="h2">{E(P['thanks_h'])}</h2><p class="done-t">{E(P['thanks'])}</p>
+<div id="pulse-book" class="pulse-book" hidden><p class="done-t">{E(P['book'])}</p><p><a class="btn btn-link" href="{PULSE_MEETING}" target="_blank" rel="noopener">{E(P['book_b'])}</a></p></div>
+<p class="done-s">Roman Haller<br>ARM – Private Office</p>
 </div></div></div>"""
     h = head(t, f"{P['title']} | ARM", P["lead"], path, alts).replace(
         '<meta property="og:type"', '<meta name="robots" content="noindex,nofollow">\n<meta property="og:type"', 1)

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ARM monogram">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,9 @@
 <p id="pulse-status" class="p-status" role="alert" aria-live="assertive"></p>
 <noscript><p class="p-status">This page needs JavaScript to send your answers. You can also write them to me at rh@arm.swiss.</p></noscript>
 </div></div></form><div id="pulse-done" class="pulse-done" hidden tabindex="-1"><div class="grid"><div class="col-b">
-<h2 class="h2">Thank you.</h2><p class="done-t">Your answers have arrived. I will send you the results in early 2027, together with the invitation to the Closed Door Roundtables in Geneva and Zurich.</p><p class="done-s">Roman Haller<br>ARM – Private Office</p>
+<h2 class="h2">Thank you.</h2><p class="done-t">Your answers have arrived. I will send you the results in early 2027, together with the invitation to the Closed Door Roundtables in Geneva and Zurich.</p>
+<div id="pulse-book" class="pulse-book" hidden><p class="done-t">You would like a short call. Choose a time directly, 20 minutes on Teams.</p><p><a class="btn btn-link" href="https://meetings-eu1.hubspot.com/roman-haller/pulse-2027-20-minuten" target="_blank" rel="noopener">Choose a time</a></p></div>
+<p class="done-s">Roman Haller<br>ARM – Private Office</p>
 </div></div></div></div></section>
 </main>
 <script>
@@ -66,7 +68,7 @@ f.addEventListener('submit',function(e){
  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href.split('?')[0],pageName:document.title}})})
  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
  .then(function(x){
-  if(x.ok){f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
+  if(x.ok){var c=f.elements.pulse_2027_call_requested;if(c&&c.checked){document.getElementById('pulse-book').hidden=false;}f.hidden=true;done.hidden=false;done.focus();window.scrollTo(0,0);return;}
   var bad=x.j&&x.j.errors&&x.j.errors.some(function(er){return /EMAIL/.test(er.errorType||'');});
   st.textContent=bad?f.dataset.errMail:f.dataset.err;btn.disabled=false;btn.textContent=lbl;
  })
