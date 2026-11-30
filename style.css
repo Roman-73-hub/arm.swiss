@@ -86,6 +86,8 @@ a:hover{text-decoration-thickness:2px}
 .phone{font-size:var(--t-l);margin-top:8px}
 .phone a{text-decoration:none}
 .who-c{margin-top:40px;color:var(--g70)}
+.pulse-hint{margin-top:40px;padding-top:16px;border-top:.5pt solid var(--g30);font-size:var(--t-s);color:var(--g70);max-width:32em}
+.pulse-hint a{color:var(--s100)}
 
 /* Rechtliches und 404 */
 .page-head{padding:clamp(64px,10vw,152px) 0 clamp(40px,5vw,72px)}

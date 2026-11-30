@@ -71,6 +71,7 @@ T = {
   "origin": "In 1865 Friedrich Arm founded a reed-making workshop in Biglen, near Bern. Five generations built hand looms there. Today Arm AG is the private office of Roman Haller in Zermatt. The name has stayed.",
   "h_contact": "Contact",
   "contact_lead": "Every conversation is confidential.",
+  "pulse_hint": ("/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": five questions for investors and operators, open until mid-January."),
   "mail_subject": "Enquiry via arm.swiss",
   "country": "Switzerland",
   "imprint": ("Imprint", "/legal-notice/"), "privacy": ("Privacy", "/privacy-policy/"),
@@ -102,6 +103,7 @@ T = {
   "origin": "1865 gründete Friedrich Arm in Biglen bei Bern eine Blattmacherei. Fünf Generationen bauten dort Webstühle. Heute ist die Arm AG das Private Office von Roman Haller in Zermatt. Der Name ist geblieben.",
   "h_contact": "Kontakt",
   "contact_lead": "Ein Gespräch ist vertraulich.",
+  "pulse_hint": ("/de/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": fünf Fragen für Investoren und Betreiber, Teilnahme bis Mitte Januar."),
   "mail_subject": "Anfrage über arm.swiss",
   "country": "Schweiz",
   "imprint": ("Impressum", "/de/impressum/"), "privacy": ("Datenschutz", "/de/datenschutz/"),
@@ -289,6 +291,7 @@ def home(lang):
 <p class="mail"><a href="{mailto}">{MAIL}</a></p>
 <p class="phone"><a href="tel:{TEL_HREF}">{TEL}</a></p>
 <p class="who-c">Roman Haller</p>
+{f'<p class="pulse-hint"><a href="{t["pulse_hint"][0]}">{E(t["pulse_hint"][1])}</a>{E(t["pulse_hint"][2])}</p>' if t.get("pulse_hint") else ""}
 </div>
 </div></section>
 </main>
