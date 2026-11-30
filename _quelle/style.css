@@ -91,6 +91,7 @@ a:hover{text-decoration-thickness:2px}
 .page-head{padding:clamp(64px,10vw,152px) 0 clamp(40px,5vw,72px)}
 .page-head h1{font-size:var(--t-xxl);letter-spacing:-.015em}
 .sub-l{font-size:var(--t-l);color:var(--g70);margin-top:24px;max-width:28em}
+.sub-l2{margin-top:16px}
 .back{margin-top:40px}
 .legal{padding-bottom:var(--sp)}
 .row{padding:0 0 clamp(32px,3.5vw,48px)}

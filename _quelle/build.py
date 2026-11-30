@@ -346,7 +346,8 @@ PULSE_VALUES = {
 PULSE = {
 "de": {
   "path": "/de/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Fünf kurze Fragen, rund zwei Minuten. Die Auswertung erhalten nur die Teilnehmenden, einzelne Antworten bleiben vertraulich und werden nicht weitergegeben. Anfang 2027 lade ich wieder zu Closed Door Roundtables für Family Offices und Investoren ein, in Genf und Zürich, je rund zehn Personen. Wer dabei sein möchte, kann das unten ankreuzen.",
+  "lead": "Fünf kurze Fragen, rund zwei Minuten. Die Auswertung erhalten nur die Teilnehmenden, einzelne Antworten bleiben vertraulich und werden nicht weitergegeben.",
+  "lead2": "Anfang 2027 lade ich wieder zu Closed Door Roundtables für Family Offices und Investoren ein, in Genf und Zürich, je rund zehn Personen. Wer dabei sein möchte, kann das unten ankreuzen.",
   "about": "Zu Ihnen", "req": "Pflichtfeld", "multi": "Mehrere Antworten möglich",
   "f": {"firstname": "Vorname", "lastname": "Nachname", "email": "E-Mail", "company": "Firma"},
   "q": [
@@ -379,7 +380,8 @@ PULSE = {
 },
 "en": {
   "path": "/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Five short questions, about two minutes. Only participants receive the results, and individual answers remain confidential and are not passed on. In early 2027 I am again hosting Closed Door Roundtables for family offices and investors in Geneva and Zurich, each with around ten people. If you would like to join, tick the box below.",
+  "lead": "Five short questions, about two minutes. Only participants receive the results, and individual answers remain confidential and are not passed on.",
+  "lead2": "In early 2027 I am again hosting Closed Door Roundtables for family offices and investors in Geneva and Zurich, each with around ten people. If you would like to join, tick the box below.",
   "about": "About you", "req": "required", "multi": "More than one answer possible",
   "f": {"firstname": "First name", "lastname": "Last name", "email": "E-mail", "company": "Company"},
   "q": [
@@ -412,7 +414,8 @@ PULSE = {
 },
 "fr": {
   "path": "/fr/pulse/", "title": "Swiss Alpine Hospitality Capital Pulse 2027",
-  "lead": "Cinq questions courtes, environ deux minutes. Seuls les participants reçoivent les résultats, et les réponses individuelles restent confidentielles et ne sont pas transmises. Début 2027, j'organise à nouveau des Closed Door Roundtables pour family offices et investisseurs à Genève et à Zurich, avec une dizaine de personnes chacun. Si vous souhaitez y participer, cochez la case ci-dessous.",
+  "lead": "Cinq questions courtes, environ deux minutes. Seuls les participants reçoivent les résultats, et les réponses individuelles restent confidentielles et ne sont pas transmises.",
+  "lead2": "Début 2027, j'organise à nouveau des Closed Door Roundtables pour family offices et investisseurs à Genève et à Zurich, avec une dizaine de personnes chacun. Si vous souhaitez y participer, cochez la case ci-dessous.",
   "about": "Vous", "req": "obligatoire", "multi": "Plusieurs réponses possibles",
   "f": {"firstname": "Prénom", "lastname": "Nom", "email": "E-mail", "company": "Société"},
   "q": [
@@ -523,12 +526,13 @@ def pulse(lang):
 <div id="pulse-book" class="pulse-book" hidden><p class="done-t">{E(P['book'])}</p><p><a class="btn btn-link" href="{PULSE_MEETING}" target="_blank" rel="noopener">{E(P['book_b'])}</a></p></div>
 <p class="done-s">Roman Haller<br>ARM – Private Office</p>
 </div></div></div>"""
-    h = head(t, f"{P['title']} | ARM", P["lead"], path, alts).replace(
+    h = head(t, f"{P['title']} | ARM", P["lead"] + " " + P["lead2"], path, alts).replace(
         '<meta property="og:type"', '<meta name="robots" content="noindex,nofollow">\n<meta property="og:type"', 1)
     return (h + hdr + f"""<main id="main">
 <section class="page-head"><div class="wrap">
 <h1 class="pulse-h1">{E(P['title'])}</h1>
 <p class="sub-l">{E(P['lead'])}</p>
+<p class="sub-l sub-l2">{E(P['lead2'])}</p>
 </div></section>
 <section class="pulse-s"><div class="wrap">{form}{done}</div></section>
 </main>
