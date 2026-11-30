@@ -1,4 +1,4 @@
-# Baut arm.swiss als statische Seite in EN (Hauptsprache) und DE.
+# Baut arm.swiss als statische Seite in EN (Hauptsprache), DE und FR (FR seit 30.11.2026).
 # Grundlage: Skill arm-brand, Design-System «ARM»; Texte aus Website-Konzept v1.3, Gestaltung neu (15.11.2026).
 # Aufruf: python3 _quelle/build.py <zielordner>
 import os, sys, html, json, shutil, urllib.parse
@@ -43,6 +43,20 @@ FIELDS = {
    "Eine vertrauliche Zweitmeinung und Begleitung in Verhandlungen. Monatlich oder für ein bestimmtes Vorhaben."),
   ("Destinationen und öffentliche Hand", "Für Gemeinden und Tourismusorganisationen.",
    "Welche Betriebe im Ort gesichert sind, welche gefährdet und was zu tun ist. Mit einem Fahrplan für die nächsten fünf Jahre."),
+],
+"fr": [
+  ("Origination", "Pour investisseurs, family offices et exploitants.",
+   "Des biens et des projets trouvés selon un profil de recherche écrit, souvent avant leur arrivée sur le marché. Avec une carte du marché, un rapport chaque mois et un bilan après six mois."),
+  ("Investor &amp; Operator Readiness", "Pour propriétaires, développeurs et porteurs de projet.",
+   "Un bien ou un projet préparé pour que les investisseurs et les exploitants puissent décider: marché, immeuble, options, modèle d'exploitation, business plan sur dix ans et une recommandation claire."),
+  ("Capital Introduction", "Pour développeurs, propriétaires et porteurs de projet.",
+   "Une introduction personnelle auprès d'investisseurs, de prêteurs et d'exploitants qui correspondent au projet. Sur la base de documents solides, jusqu'à la lettre d'intention."),
+  ("Market Entry &amp; Expansion", "Pour exploitants, marques et prestataires.",
+   "Positionnement, liste de cibles et introduction personnelle auprès de propriétaires et de décideurs. En Suisse, ou depuis la Suisse vers l'étranger."),
+  ("Strategic Counsel", "Pour propriétaires, conseils d'administration et investisseurs.",
+   "Un deuxième avis confidentiel et un accompagnement dans les négociations. Au mois, ou pour un projet défini."),
+  ("Destinations et secteur public", "Pour communes et organisations touristiques.",
+   "Quels établissements d'un lieu sont assurés, lesquels sont menacés, et ce qu'il faut faire. Avec une feuille de route pour les cinq prochaines années."),
 ],
 }
 
@@ -112,11 +126,36 @@ T = {
   "notfound": "Diese Seite gibt es nicht oder nicht mehr.",
 },
 "fr": {
-  "lang": "fr-CH", "path": "/", "other": "/privacy-policy/", "other_label": "EN", "other_name": "English",
+  "lang": "fr-CH", "path": "/fr/",
+  "title": "ARM | Private Office",
+  "desc": "ARM – Private Office à Zermatt réunit investisseurs, développeurs, exploitants et institutions publiques, en Suisse et à l'international. Hôtels et resorts, résidences gérées et branded residences, workation et sites à usage mixte.",
+  "nav": [("#activites", "Activités"), ("#approche", "Approche"), ("#origines", "Origines"), ("#contact", "Contact")],
+  "ids": ["activites", "approche", "origines", "contact"],
   "home": "ARM – Private Office, page d'accueil",
+  "h1": "Private Office",
+  "sub": "Réunit investisseurs, développeurs, exploitants et institutions publiques. En Suisse et à l'international.",
+  "lead": "ARM trouve des biens et des projets, les prépare pour les investisseurs et les exploitants, amène capital et partenaires autour de la table et se tient aux côtés des propriétaires quand il faut décider.",
+  "lead2": "Hôtels et resorts, résidences gérées et branded residences, workation et sites à usage mixte, et les lieux auxquels ils appartiennent.",
+  "h_work": "Ce que fait ARM",
+  "lex": "En Suisse, les hôtels échappent en principe à la Lex Koller, les parts résidentielles non. Chaque cas est vérifié avec un avocat.",
+  "h_way": "Comment ARM travaille",
+  "way": [
+    ("Discret.", "Noms, chiffres et intentions restent chez les personnes concernées. ARM ne publie pas ses mandats."),
+    ("Depuis la Suisse.", "Basé à Zermatt, en lien avec des investisseurs et des exploitants en Europe, dans le Golfe et au-delà."),
+    ("Clair.", "Un mandat écrit, un prix fixe ou un retainer, des rapports réguliers. Aucune rémunération de tiers à l'insu du mandant."),
+    ("Sur recommandation.", "La plupart des mandats commencent par la recommandation de quelqu'un qui connaît le travail."),
+  ],
+  "h_origin": "Depuis 1865",
+  "origin": "En 1865, Friedrich Arm fonde à Biglen, près de Berne, un atelier de peignes à tisser. Cinq générations y ont construit des métiers à tisser. Aujourd'hui, Arm AG est le private office de Roman Haller à Zermatt. Le nom est resté.",
+  "h_contact": "Contact",
+  "contact_lead": "Chaque entretien reste confidentiel.",
+  "pulse_hint": ("/fr/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": cinq questions pour investisseurs et exploitants, participation jusqu'à mi-janvier."),
+  "mail_subject": "Demande via arm.swiss",
   "country": "Suisse",
-  "imprint": ("Mentions légales", "/legal-notice/"), "privacy": ("Protection des données", "/fr/protection-des-donnees/"),
+  "imprint": ("Mentions légales", "/fr/mentions-legales/"), "privacy": ("Protection des données", "/fr/protection-des-donnees/"),
   "back": "Retour à la page d'accueil",
+  "notfound_t": "Page introuvable",
+  "notfound": "Cette page n'existe pas ou plus.",
 },
 }
 
@@ -166,6 +205,13 @@ LEGAL = {
   ]),
 },
 "fr": {
+  "imprint": ("Mentions légales", [
+    ("Arm AG", f"Unterer Mattenweg 11<br>3920 Zermatt<br>Suisse<br>Téléphone <a href=\"tel:{TEL_HREF}\">{TEL}</a><br>E-mail <a href=\"mailto:{MAIL}\">{MAIL}</a>"),
+    ("Registre du commerce", "Registre du commerce du canton du Valais<br>IDE CHE-101.346.536<br>Responsable du contenu: Roman Haller"),
+    ("Pas d'offre", "Le contenu de ce site sert à l'information. Il ne constitue ni une offre, ni une recommandation de placement, ni un renseignement juridique ou fiscal."),
+    ("Responsabilité", "Le contenu de ce site a été établi avec soin. Aucune garantie n'est donnée quant à son exactitude, son exhaustivité et son actualité. Arm AG n'est pas responsable du contenu des sites liés."),
+    ("Droit d'auteur", "Les textes et le monogramme ARM sont protégés. Toute utilisation au-delà des limites du droit d'auteur requiert l'accord écrit préalable d'Arm AG."),
+  ]),
   "privacy": ("Protection des données", [
     ("Responsable", f"Arm AG, Unterer Mattenweg 11, 3920 Zermatt, Suisse, <a href=\"mailto:{MAIL}\">{MAIL}</a>"),
     ("Ce site", "Ce site ne dépose aucun cookie, n'utilise aucun outil d'analyse ou de suivi et ne charge ni polices ni contenus de tiers. Sur les pages de l'enquête, les réponses ne partent qu'avec «Envoyer», directement vers le service de formulaires de HubSpot (voir plus bas)."),
@@ -183,7 +229,9 @@ LEGAL = {
 }
 LEGAL_PATH = {"en": {"imprint": "/legal-notice/", "privacy": "/privacy-policy/"},
               "de": {"imprint": "/de/impressum/", "privacy": "/de/datenschutz/"},
-              "fr": {"imprint": "/legal-notice/", "privacy": "/fr/protection-des-donnees/"}}
+              "fr": {"imprint": "/fr/mentions-legales/", "privacy": "/fr/protection-des-donnees/"}}
+HOME_PATHS = {"de": "/de/", "en": "/", "fr": "/fr/"}
+LANG_NAMES = {"de": "Deutsch", "en": "English", "fr": "Français"}
 
 def svg(name):
     return open(os.path.join(HERE, "assets", name)).read().strip()
@@ -218,14 +266,17 @@ def head(t, title, desc, path, alt_paths):
 <a class="skip" href="#main">{ {'en':'Skip to content','de-CH':'Zum Inhalt'}.get(t['lang'],'Aller au contenu') }</a>
 """
 
-def header(t, nav=True, other=None, dark=False):
+def header(t, nav=True, langs=None, dark=False):
     links = "".join(f'<a href="{t["path"]}{h}">{E(l)}</a>' for h, l in t["nav"]) if nav else ""
-    other = other or t["other"]
+    cur = t["lang"][:2]
+    langs = langs or HOME_PATHS
+    lang_links = "".join(f'<a class="lang" href="{langs[l]}" hreflang="{l}" lang="{l}" title="{LANG_NAMES[l]}">{l.upper()}</a>'
+                         for l in ("de", "en", "fr") if l != cur and l in langs)
     mark = svg('monogramm-weiss.svg') if dark else svg('monogramm.svg')
     cls = "top top-dark" if dark else "top"
     return f"""<header class="{cls}"><div class="wrap top-in">
 <a class="mark" href="{t['path']}" aria-label="{E(t['home'])}">{mark}</a>
-<nav class="nav" aria-label="{'Main' if t['lang']=='en' else 'Hauptnavigation'}">{links}<a class="lang" href="{other}" hreflang="{'de' if t['lang']=='en' else 'en'}" lang="{'de' if t['lang']=='en' else 'en'}" title="{t['other_name']}">{t['other_label']}</a></nav>
+<nav class="nav" aria-label="{ {'en':'Main','de':'Hauptnavigation'}.get(cur,'Navigation principale') }">{links}{lang_links}</nav>
 </div></header>
 """
 
@@ -255,7 +306,7 @@ def home(lang):
         for n, w, x in f)
     way = "".join(f'<li><h3>{E(k)}</h3><p>{E(v)}</p></li>' for k, v in t["way"])
     mailto = f"mailto:{MAIL}?subject={urllib.parse.quote(t['mail_subject'])}"
-    alts = [("en", "/"), ("de", "/de/"), ("x-default", "/")]
+    alts = [("en", "/"), ("de", "/de/"), ("fr", "/fr/"), ("x-default", "/")]
     return (head(t, t["title"], t["desc"], t["path"], alts) + f"""<div class="hero">
 """ + header(t, dark=True) + f"""<div class="wrap hero-in">
 <h1>{t['h1']}</h1>
@@ -300,14 +351,12 @@ def home(lang):
 def legal(lang, kind):
     t = T[lang]; title, blocks = LEGAL[lang][kind]
     path = LEGAL_PATH[lang][kind]
-    other_lang = "de" if lang == "en" else "en"
-    other = LEGAL_PATH[other_lang][kind]
-    alts = [("en", LEGAL_PATH["en"][kind]), ("de", LEGAL_PATH["de"][kind])]
-    if kind == "privacy": alts.append(("fr", LEGAL_PATH["fr"][kind]))
+    langs = {l: LEGAL_PATH[l][kind] for l in ("de", "en", "fr")}
+    alts = [(l, LEGAL_PATH[l][kind]) for l in ("en", "de", "fr")]
     body = "".join(f'<div class="grid row"><h2 class="row-h col-a">{E(h)}</h2><p class="col-b">{b}</p></div>' for h, b in blocks)
     return (head(t, f"{title} | ARM", f"{title}, Arm AG, Zermatt", path, alts).replace(
         '<meta property="og:type"', '<meta name="robots" content="noindex,follow">\n<meta property="og:type"', 1)
-        + header(t, nav=False, other=other) + f"""<main id="main">
+        + header(t, nav=False, langs=langs) + f"""<main id="main">
 <section class="page-head"><div class="wrap"><h1>{E(title)}</h1></div></section>
 <section class="legal"><div class="wrap">{body}
 <div class="grid row"><p class="col-b"><a href="{t['path']}">{E(t['back'])}</a></p></div>
@@ -556,11 +605,10 @@ def write(rel, s, relative=True):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    write("/", home("en")); write("/de/", home("de"))
-    for lang in ("en", "de"):
+    write("/", home("en")); write("/de/", home("de")); write("/fr/", home("fr"))
+    for lang in ("en", "de", "fr"):
         for kind in ("imprint", "privacy"):
             write(LEGAL_PATH[lang][kind], legal(lang, kind))
-    write(LEGAL_PATH["fr"]["privacy"], legal("fr", "privacy"))
     for lang in ("en", "de", "fr"):
         write(PULSE[lang]["path"], pulse(lang))
     write("/404.html", notfound(), relative=False)
@@ -576,7 +624,7 @@ def main():
     elif os.path.exists(os.path.join(OUT, "CNAME")):
         os.remove(os.path.join(OUT, "CNAME"))
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    urls = ["/", "/de/"]
+    urls = ["/", "/de/", "/fr/"]
     sm = "".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
