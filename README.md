@@ -4,6 +4,6 @@ Website von ARM – Private Office (Arm AG, Zermatt), statisch, EN unter `/`, DE
 
 - Quelle: `_quelle/build.py` (Texte), `_quelle/style.css`, `_quelle/assets/` (Monogramm, Favicon, Vorschaubild)
 - Bauen: `python3 _quelle/build.py .` im Repo-Stamm (mit `ARM_DOMAIN=0` ohne CNAME, für die Vorschau unter github.io)
-- Grundlage: Website-Konzept (aktuelle Version in Drive, 05.04 Webseite) und Skill arm-brand
+- Grundlage: Skill arm-brand und Design-System «ARM», Abschnitt Website; massgebend für die Texte ist `build.py` (das Konzept v1.3 liegt abgelöst in Drive, 05.04 Webseite/_abgeloest)
 - Sprachen: Texte je Sprache in `T`, `FIELDS` und `LEGAL` in `build.py`; Französisch romand (keine Leerstelle vor `:` `?` `!`), Geschäftsfelder englisch ausser «Destinations et secteur public»
 - Hosting: GitHub Pages, Domain www.arm.swiss (CNAME)
