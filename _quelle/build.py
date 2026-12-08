@@ -1,12 +1,12 @@
 # Baut arm.swiss als statische Seite in EN (Hauptsprache), DE und FR (FR seit 30.11.2026).
-# Grundlage: Skill arm-brand, Design-System «ARM»; Texte aus Website-Konzept v1.3, Gestaltung neu (15.11.2026).
+# Grundlage: Skill arm-brand, Design-System «ARM»; Texte seit 8.12.2026 aus «Positionierung ARM» v1.2 (Drive 01.04.01), Gestaltung neu (15.11.2026).
 # Aufruf: python3 _quelle/build.py <zielordner>
 import os, sys, html, json, shutil, urllib.parse
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/arm/site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.arm.swiss"
-CSS_V = "6"
+CSS_V = "7"
 E = html.escape
 
 ADDR = "Arm AG · Unterer Mattenweg 11 · 3920 Zermatt"
@@ -17,46 +17,46 @@ LINKEDIN = "https://www.linkedin.com/company/armswiss/"
 
 FIELDS = {
 "en": [
-  ("Origination", "For investors, family offices and operators.",
-   "Assets and projects found against a written search profile, often before they reach the market. With a market map, a monthly report and a review after six months."),
   ("Investor &amp; Operator Readiness", "For owners, developers and project sponsors.",
-   "An asset or project prepared so that investors and operators can decide: market, property, options, operating model, a ten-year business plan and a clear recommendation."),
+   "I make an asset or project ready for a decision: market and location, options and operating model, a ten-year business plan, an investment case and a recommendation. With a project profile for investors and operators."),
   ("Capital Introduction", "For developers, owners and project sponsors.",
-   "Personal introductions to investors, lenders and operators who fit the project, on the basis of sound documents, up to a letter of intent."),
+   "For a prepared project I approach investors, lenders and operators personally, only those the client has approved. I stay with the first talks up to a letter of intent and report every month."),
+  ("Origination", "For investors, family offices and operators.",
+   "On a written mandate with a retainer, I find assets against a search profile, often before they reach the market. With a market map, research on owners and decision-makers, direct approach and a monthly report."),
   ("Market Entry &amp; Expansion", "For operators, brands and service partners.",
-   "Positioning, a target list and personal introductions to owners and decision-makers. In Switzerland, or from Switzerland abroad."),
+   "I build access to the Swiss market: market entry briefing, target list, talks with owners and decision-makers, feedback from the market. Also from Switzerland into other markets."),
   ("Strategic Counsel", "For owners, boards and investors.",
-   "A confidential second opinion and support in negotiations. Month by month, or for a defined project."),
+   "I support decisions and negotiations with regular sessions, written second opinions and presence at the table. Month by month, or for a defined project."),
   ("Destinations &amp; Public Sector", "For municipalities and tourism organisations.",
-   "Which properties in a place are secure, which are at risk, and what to do about it. With a roadmap for the next five years."),
+   "I screen the accommodation base: which properties are secure, which are at risk and what the options are. With confidential talks with owners and a five-year roadmap."),
 ],
 "de": [
-  ("Origination", "Für Investoren, Family Offices und Betreiber.",
-   "Objekte und Projekte nach einem schriftlichen Suchprofil, oft bevor sie auf dem Markt sind. Mit Marktkarte, einem Bericht jeden Monat und einer Standortbestimmung nach sechs Monaten."),
   ("Investor &amp; Operator Readiness", "Für Eigentümer, Entwickler und Projektträger.",
-   "Ein Objekt oder Projekt so aufbereitet, dass Investoren und Betreiber entscheiden können: Markt, Liegenschaft, Optionen, Betriebsmodell, Businessplan über zehn Jahre und eine klare Empfehlung."),
+   "Ich mache ein Objekt oder Projekt entscheidungsreif: Markt und Lage, Optionen und Betreibermodell, Businessplan über zehn Jahre, Investitionsrechnung und eine Empfehlung mit Antrag. Dazu ein Projektprofil für Investoren und Betreiber."),
   ("Capital Introduction", "Für Entwickler, Eigentümer und Projektträger.",
-   "Persönliche Einführung bei Investoren, Kreditgebern und Betreibern, die zum Projekt passen. Auf der Grundlage sauberer Unterlagen, bis zur Absichtserklärung."),
+   "Für ein vorbereitetes Projekt spreche ich Investoren, Kreditgeber und Betreiber persönlich an, nur die vom Auftraggeber freigegebenen. Ich begleite die ersten Gespräche bis zur Absichtserklärung und berichte jeden Monat."),
+  ("Origination", "Für Investoren, Family Offices und Betreiber.",
+   "Auf schriftliches Mandat mit Retainer finde ich Objekte gegen ein Suchprofil, oft bevor sie am Markt sind. Mit Marktkarte, Recherche zu Eigentümern und Entscheidern, persönlicher Ansprache und einem Bericht jeden Monat."),
   ("Market Entry &amp; Expansion", "Für Betreiber, Marken und Dienstleister.",
-   "Positionierung, Zielliste und persönliche Einführung bei Eigentümern und Entscheidern. In der Schweiz oder von der Schweiz aus."),
+   "Ich baue den Zugang zum Schweizer Markt auf: Briefing zum Markteintritt, Zielliste, Gespräche mit Eigentümern und Entscheidern, Rückmeldung aus dem Markt. Auch von der Schweiz aus in andere Märkte."),
   ("Strategic Counsel", "Für Eigentümer, Verwaltungsräte und Investoren.",
-   "Eine vertrauliche Zweitmeinung und Begleitung in Verhandlungen. Monatlich oder für ein bestimmtes Vorhaben."),
+   "Ich begleite Entscheide und Verhandlungen mit festen Sitzungen, schriftlicher Zweitmeinung und Teilnahme an Verhandlungen. Monatlich oder für ein bestimmtes Vorhaben."),
   ("Destinationen und öffentliche Hand", "Für Gemeinden und Tourismusorganisationen.",
-   "Welche Betriebe im Ort gesichert sind, welche gefährdet und was zu tun ist. Mit einem Fahrplan für die nächsten fünf Jahre."),
+   "Ich erstelle ein Screening der Beherbergung: welche Betriebe gesichert sind, welche gefährdet und welche Optionen es gibt. Mit vertraulichen Gesprächen mit Eigentümern und einem Fahrplan für fünf Jahre."),
 ],
 "fr": [
-  ("Origination", "Pour investisseurs, family offices et exploitants.",
-   "Des biens et des projets trouvés selon un profil de recherche écrit, souvent avant leur arrivée sur le marché. Avec une carte du marché, un rapport chaque mois et un bilan après six mois."),
   ("Investor &amp; Operator Readiness", "Pour propriétaires, développeurs et porteurs de projet.",
-   "Un bien ou un projet préparé pour que les investisseurs et les exploitants puissent décider: marché, immeuble, options, modèle d'exploitation, business plan sur dix ans et une recommandation claire."),
+   "Je rends un bien ou un projet prêt à la décision: marché et emplacement, options et modèle d'exploitation, business plan sur dix ans, calcul d'investissement et une recommandation. Avec un profil de projet pour investisseurs et exploitants."),
   ("Capital Introduction", "Pour développeurs, propriétaires et porteurs de projet.",
-   "Une introduction personnelle auprès d'investisseurs, de prêteurs et d'exploitants qui correspondent au projet. Sur la base de documents solides, jusqu'à la lettre d'intention."),
+   "Pour un projet préparé, j'approche personnellement investisseurs, prêteurs et exploitants, uniquement ceux que le mandant a validés. J'accompagne les premiers entretiens jusqu'à la lettre d'intention et je fais rapport chaque mois."),
+  ("Origination", "Pour investisseurs, family offices et exploitants.",
+   "Sur mandat écrit avec retainer, je trouve des biens selon un profil de recherche, souvent avant leur arrivée sur le marché. Avec une carte du marché, une recherche sur les propriétaires et les décideurs, une approche directe et un rapport chaque mois."),
   ("Market Entry &amp; Expansion", "Pour exploitants, marques et prestataires.",
-   "Positionnement, liste de cibles et introduction personnelle auprès de propriétaires et de décideurs. En Suisse, ou depuis la Suisse vers l'étranger."),
+   "Je construis l'accès au marché suisse: briefing d'entrée sur le marché, liste de cibles, entretiens avec propriétaires et décideurs, retour du marché. Aussi depuis la Suisse vers d'autres marchés."),
   ("Strategic Counsel", "Pour propriétaires, conseils d'administration et investisseurs.",
-   "Un deuxième avis confidentiel et un accompagnement dans les négociations. Au mois, ou pour un projet défini."),
+   "J'accompagne décisions et négociations avec des séances régulières, un deuxième avis écrit et ma présence à la table. Au mois, ou pour un projet défini."),
   ("Destinations et secteur public", "Pour communes et organisations touristiques.",
-   "Quels établissements d'un lieu sont assurés, lesquels sont menacés, et ce qu'il faut faire. Avec une feuille de route pour les cinq prochaines années."),
+   "J'établis un état des lieux de l'hébergement: quels établissements sont assurés, lesquels sont menacés et quelles options existent. Avec des entretiens confidentiels avec les propriétaires et une feuille de route sur cinq ans."),
 ],
 }
 
@@ -64,25 +64,33 @@ T = {
 "en": {
   "lang": "en", "path": "/", "other": "/de/", "other_label": "DE", "other_name": "Deutsch",
   "title": "ARM | Private Office",
-  "desc": "ARM – Private Office in Zermatt connects investors, developers, operators and public institutions, in Switzerland and internationally. Hotels and resorts, serviced and branded residences, workation and mixed-use sites.",
-  "nav": [("#work", "Work"), ("#approach", "Approach"), ("#origins", "Origins"), ("#contact", "Contact")],
-  "ids": ["work", "approach", "origins", "contact"],
+  "desc": "ARM – Private Office of Roman Haller in Zermatt. I prepare hospitality and residential assets for investors and operators and find assets against a client's search profile. Focus on Switzerland and the Alps, clients from Europe, the Gulf and beyond.",
+  "nav": [("#work", "Work"), ("#approach", "Approach"), ("#about", "About"), ("#origins", "Origins"), ("#contact", "Contact")],
+  "ids": ["work", "approach", "about", "origins", "contact"],
   "home": "ARM – Private Office, home",
   "h1": "Private Office",
-  "sub": "Connecting investors, developers, operators and public institutions. In Switzerland and internationally.",
-  "lead": "ARM finds assets and projects, makes them ready for investors and operators, brings capital and partners to the table and stands beside owners when decisions are due.",
-  "lead2": "Hotels and resorts, serviced and branded residences, workation and mixed-use sites, and the places they belong to.",
-  "h_work": "What ARM does",
+  "sub": "I prepare hospitality and residential assets for investors and operators and lead them through to a decision.",
+  "lead": "I turn an asset or project into something investors and operators can decide on: concept, structure and documentation. On a written mandate with a retainer, I find assets against a client's search profile. I also invest myself, so I look at every asset the way an owner does.",
+  "lead2": "Hotels and resorts, managed apartments and serviced residential, branded residences, workation, mixed-use sites and the places they belong to. My focus is Switzerland and the Alps. I work for investors and operators from Switzerland, Europe, the Gulf and beyond.",
+  "h_work": "What I do",
   "lex": "Swiss hotels are generally exempt from the Lex Koller; residential parts are not. Each case is checked with a lawyer.",
-  "h_way": "How ARM works",
+  "h_way": "How I work",
   "way": [
-    ("Discreet.", "Names, figures and intentions stay with the people concerned. ARM does not publish mandates."),
-    ("From Switzerland.", "Based in Zermatt, connected to investors and operators across Europe, the Gulf and beyond."),
-    ("Clear.", "A written mandate, a fixed fee or retainer, regular reporting. No remuneration from third parties without the client’s knowledge."),
-    ("By referral.", "Most mandates begin with an introduction from someone who knows the work."),
+    ("Discreet.", "Names, figures and intentions stay with the people concerned. I do not publish mandates."),
+    ("From Zermatt.", "Based in Zermatt, with clients in Switzerland, Europe, the Gulf and beyond."),
+    ("In writing.", "Every mandate is agreed in writing, with a fixed fee or retainer and regular reporting. No remuneration from third parties without the client’s knowledge."),
+    ("For the client.", "What I find under a mandate belongs to the client. If an investment of my own touches a mandate, I disclose it."),
+    ("By recommendation.", "Most mandates begin with a recommendation from someone who knows my work."),
+  ],
+  "h_about": "About",
+  "about": [
+    "I am Roman Haller and have lived in Zermatt since the early 1990s. For 13 years I was on the executive board of the Burgergemeinde Zermatt’s hospitality group, responsible for revenue, marketing and sales and for repositioning hotels and restaurants. For six years I sat on the board of Gornergrat Experience AG.",
+    "Since then I have led and supported projects for municipalities and developers in Upper Valais (Oberwallis), from feasibility to concept.",
+    "I also invest myself. As the owner, I converted the former Arm AG factory site in Biglen into loft apartments in 2015–2020, around 3,000 m³ and CHF 8m, and sold it. So I know a project from the side of the person whose money is in it.",
+    "I trained as a carpenter. I am an IMD Business School alumnus.",
   ],
   "h_origin": "Since 1865",
-  "origin": "In 1865 Friedrich Arm founded a reed-making workshop in Biglen, near Bern. Five generations built hand looms there. Today Arm AG is the private office of Roman Haller in Zermatt. The name has stayed.",
+  "origin": "In 1865 Friedrich Arm founded a reed-making workshop in Biglen, near Bern. Five generations built looms there. I took over Arm AG in 2013; today it is my private office in Zermatt. The name has stayed.",
   "h_contact": "Contact",
   "contact_lead": "Every conversation is confidential.",
   "pulse_hint": ("/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": five questions for investors and operators, open until mid-January."),
@@ -96,25 +104,33 @@ T = {
 "de": {
   "lang": "de-CH", "path": "/de/", "other": "/", "other_label": "EN", "other_name": "English",
   "title": "ARM | Private Office",
-  "desc": "ARM – Private Office in Zermatt verbindet Investoren, Entwickler, Betreiber und öffentliche Institutionen, in der Schweiz und international. Hotels und Resorts, bewirtschaftete Wohnungen und Branded Residences, Workation und gemischt genutzte Areale.",
-  "nav": [("#arbeit", "Arbeit"), ("#haltung", "Haltung"), ("#herkunft", "Herkunft"), ("#kontakt", "Kontakt")],
-  "ids": ["arbeit", "haltung", "herkunft", "kontakt"],
+  "desc": "ARM – Private Office von Roman Haller in Zermatt. Ich mache Hospitality- und Wohnobjekte bereit für Investoren und Betreiber und finde im Auftrag Objekte gegen ein Suchprofil. Schwerpunkt Schweiz und Alpen, Auftraggeber aus Europa, vom Golf und darüber hinaus.",
+  "nav": [("#arbeit", "Arbeit"), ("#haltung", "Haltung"), ("#ueber-mich", "Über mich"), ("#herkunft", "Herkunft"), ("#kontakt", "Kontakt")],
+  "ids": ["arbeit", "haltung", "ueber-mich", "herkunft", "kontakt"],
   "home": "ARM – Private Office, Startseite",
   "h1": "Private Office",
-  "sub": "Verbindet Investoren, Entwickler, Betreiber und öffentliche Hand. In der Schweiz und international.",
-  "lead": "ARM findet Objekte und Projekte, macht sie bereit für Investoren und Betreiber, bringt Kapital und Partner an den Tisch und steht Eigentümern zur Seite, wenn es zu entscheiden gilt.",
-  "lead2": "Hotels und Resorts, bewirtschaftete Wohnungen und Branded Residences, Workation und gemischt genutzte Areale, und die Orte, zu denen sie gehören.",
-  "h_work": "Was ARM macht",
+  "sub": "Ich mache Hospitality- und Wohnobjekte bereit für Investoren und Betreiber und leite sie bis zum Entscheid.",
+  "lead": "Aus einem Objekt oder Projekt mache ich eine Grundlage, auf der Investoren und Betreiber entscheiden können: Konzept, Struktur und Unterlagen. Im Auftrag finde ich Objekte gegen ein Suchprofil, auf schriftliches Mandat mit Retainer. Ich investiere auch selbst, darum rechne ich wie ein Eigentümer.",
+  "lead2": "Hotels und Resorts, Managed Apartments und bewirtschaftete Wohnungen, Branded Residences, Workation, gemischt genutzte Areale und die Standorte, zu denen sie gehören. Mein Schwerpunkt sind die Schweiz und die Alpen. Ich arbeite für Investoren und Betreiber aus der Schweiz, aus Europa, vom Golf und darüber hinaus.",
+  "h_work": "Was ich mache",
   "lex": "Hotels in der Schweiz sind von der Lex Koller grundsätzlich ausgenommen, Wohnanteile nicht. Jeder Fall wird mit einem Anwalt geprüft.",
-  "h_way": "Wie ARM arbeitet",
+  "h_way": "Wie ich arbeite",
   "way": [
-    ("Diskret.", "Namen, Zahlen und Absichten bleiben bei den Beteiligten. ARM veröffentlicht keine Mandate."),
-    ("Von der Schweiz aus.", "Sitz in Zermatt, vernetzt mit Investoren und Betreibern in Europa, am Golf und darüber hinaus."),
-    ("Klar.", "Ein schriftliches Mandat, ein fester Preis oder Retainer, regelmässige Berichte. Keine Entschädigung von Dritten ohne Wissen des Auftraggebers."),
-    ("Auf Empfehlung.", "Die meisten Mandate beginnen mit einer Empfehlung von jemandem, der die Arbeit kennt."),
+    ("Diskret.", "Namen, Zahlen und Absichten bleiben bei den Beteiligten. Mandate veröffentliche ich nicht."),
+    ("Von Zermatt aus.", "Sitz in Zermatt, Auftraggeber in der Schweiz, in Europa, am Golf und darüber hinaus."),
+    ("Schriftlich.", "Jedes Mandat ist schriftlich vereinbart, mit festem Preis oder Retainer und regelmässigem Bericht. Keine Entschädigung von Dritten ohne Wissen des Auftraggebers."),
+    ("Für den Auftraggeber.", "Was ich im Auftrag finde, gehört dem Auftraggeber. Berührt eine eigene Investition ein Mandat, lege ich das offen."),
+    ("Auf Empfehlung.", "Die meisten Mandate beginnen mit einer Empfehlung von jemandem, der meine Arbeit kennt."),
+  ],
+  "h_about": "Über mich",
+  "about": [
+    "Ich bin Roman Haller und lebe seit Anfang der 1990er Jahre in Zermatt. 13 Jahre war ich in der Geschäftsleitung der Hospitality-Gruppe der Burgergemeinde Zermatt, zuständig für Revenue, Marketing und Verkauf und für die Repositionierung von Hotels und Restaurants. Sechs Jahre sass ich im Verwaltungsrat der Gornergrat Experience AG.",
+    "Danach habe ich Projekte für Gemeinden und Bauherren im Oberwallis verantwortet und mitgetragen, von der Machbarkeit bis zum Konzept.",
+    "Ich investiere auch selbst. Das ehemalige Fabrikareal der Arm AG in Biglen habe ich 2015–2020 als Eigentümer zu Atelierwohnungen umgebaut, rund 3'000 m³ und CHF 8 Mio., und verkauft. Ein Projekt kenne ich deshalb auch von der Seite dessen, der das Geld einsetzt.",
+    "Gelernt habe ich Schreiner. Ich bin Alumnus der IMD Business School.",
   ],
   "h_origin": "Seit 1865",
-  "origin": "1865 gründete Friedrich Arm in Biglen bei Bern eine Blattmacherei. Fünf Generationen bauten dort Webstühle. Heute ist die Arm AG das Private Office von Roman Haller in Zermatt. Der Name ist geblieben.",
+  "origin": "1865 gründete Friedrich Arm in Biglen bei Bern eine Blattmacherei. Fünf Generationen bauten dort Webstühle. 2013 habe ich die Arm AG übernommen, heute ist sie mein Private Office in Zermatt. Der Name ist geblieben.",
   "h_contact": "Kontakt",
   "contact_lead": "Ein Gespräch ist vertraulich.",
   "pulse_hint": ("/de/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": fünf Fragen für Investoren und Betreiber, Teilnahme bis Mitte Januar."),
@@ -128,25 +144,33 @@ T = {
 "fr": {
   "lang": "fr-CH", "path": "/fr/",
   "title": "ARM | Private Office",
-  "desc": "ARM – Private Office à Zermatt réunit investisseurs, développeurs, exploitants et institutions publiques, en Suisse et à l'international. Hôtels et resorts, résidences gérées et branded residences, workation et sites à usage mixte.",
-  "nav": [("#activites", "Activités"), ("#approche", "Approche"), ("#origines", "Origines"), ("#contact", "Contact")],
-  "ids": ["activites", "approche", "origines", "contact"],
+  "desc": "ARM – Private Office de Roman Haller à Zermatt. Je prépare des biens hôteliers et résidentiels pour les investisseurs et les exploitants et je trouve des biens selon un profil de recherche. Point fort Suisse et Alpes, mandants d'Europe, du Golfe et d'ailleurs.",
+  "nav": [("#activites", "Activités"), ("#approche", "Approche"), ("#a-propos", "À propos"), ("#origines", "Origines"), ("#contact", "Contact")],
+  "ids": ["activites", "approche", "a-propos", "origines", "contact"],
   "home": "ARM – Private Office, page d'accueil",
   "h1": "Private Office",
-  "sub": "Réunit investisseurs, développeurs, exploitants et institutions publiques. En Suisse et à l'international.",
-  "lead": "ARM trouve des biens et des projets, les prépare pour les investisseurs et les exploitants, amène capital et partenaires autour de la table et se tient aux côtés des propriétaires quand il faut décider.",
-  "lead2": "Hôtels et resorts, résidences gérées et branded residences, workation et sites à usage mixte, et les lieux auxquels ils appartiennent.",
-  "h_work": "Ce que fait ARM",
+  "sub": "Je prépare des biens hôteliers et résidentiels pour les investisseurs et les exploitants et je les conduis jusqu'à la décision.",
+  "lead": "D'un bien ou d'un projet, je fais une base sur laquelle investisseurs et exploitants peuvent décider: concept, structure et dossier. Sur mandat écrit avec retainer, je trouve des biens selon un profil de recherche. J'investis aussi moi-même, je calcule donc comme un propriétaire.",
+  "lead2": "Hôtels et resorts, managed apartments et logements exploités, branded residences, workation, sites à usage mixte et les lieux auxquels ils appartiennent. Mon point fort, c'est la Suisse et les Alpes. Je travaille pour des investisseurs et des exploitants de Suisse, d'Europe, du Golfe et d'ailleurs.",
+  "h_work": "Ce que je fais",
   "lex": "En Suisse, les hôtels échappent en principe à la Lex Koller, les parts résidentielles non. Chaque cas est vérifié avec un avocat.",
-  "h_way": "Comment ARM travaille",
+  "h_way": "Comment je travaille",
   "way": [
-    ("Discret.", "Noms, chiffres et intentions restent chez les personnes concernées. ARM ne publie pas ses mandats."),
-    ("Depuis la Suisse.", "Basé à Zermatt, en lien avec des investisseurs et des exploitants en Europe, dans le Golfe et au-delà."),
-    ("Clair.", "Un mandat écrit, un prix fixe ou un retainer, des rapports réguliers. Aucune rémunération de tiers à l'insu du mandant."),
-    ("Sur recommandation.", "La plupart des mandats commencent par la recommandation de quelqu'un qui connaît le travail."),
+    ("Discret.", "Noms, chiffres et intentions restent chez les personnes concernées. Je ne publie pas mes mandats."),
+    ("Depuis Zermatt.", "Basé à Zermatt, avec des mandants en Suisse, en Europe, dans le Golfe et ailleurs."),
+    ("Par écrit.", "Chaque mandat est convenu par écrit, avec un prix fixe ou un retainer et un rapport régulier. Aucune rémunération de tiers à l'insu du mandant."),
+    ("Pour le mandant.", "Ce que je trouve sous mandat appartient au mandant. Si un investissement personnel touche un mandat, je le déclare."),
+    ("Sur recommandation.", "La plupart des mandats commencent par la recommandation de quelqu'un qui connaît mon travail."),
+  ],
+  "h_about": "À propos",
+  "about": [
+    "Je suis Roman Haller et je vis à Zermatt depuis le début des années 1990. Pendant 13 ans, j'ai été membre de la direction générale du groupe hôtelier de la Bourgeoisie de Zermatt, responsable du revenue, du marketing et de la vente et du repositionnement d'hôtels et de restaurants. Pendant six ans, j'ai siégé au conseil d'administration de Gornergrat Experience AG.",
+    "Depuis, j'ai porté et accompagné des projets pour des communes et des maîtres d'ouvrage dans le Haut-Valais, de la faisabilité au concept.",
+    "J'investis aussi moi-même. Comme propriétaire, j'ai transformé l'ancien site industriel d'Arm AG à Biglen en appartements-ateliers entre 2015 et 2020, environ 3'000 m³ et CHF 8 millions, puis je l'ai vendu. Je connais donc un projet aussi du côté de celui qui y engage son argent.",
+    "J'ai fait un apprentissage de menuisier. Je suis alumnus de l'IMD Business School.",
   ],
   "h_origin": "Depuis 1865",
-  "origin": "En 1865, Friedrich Arm fonde à Biglen, près de Berne, un atelier de peignes à tisser. Cinq générations y ont construit des métiers à tisser. Aujourd'hui, Arm AG est le private office de Roman Haller à Zermatt. Le nom est resté.",
+  "origin": "En 1865, Friedrich Arm fonde à Biglen, près de Berne, un atelier de peignes à tisser. Cinq générations y ont construit des métiers à tisser. J'ai repris Arm AG en 2013; aujourd'hui, c'est mon private office à Zermatt. Le nom est resté.",
   "h_contact": "Contact",
   "contact_lead": "Chaque entretien reste confidentiel.",
   "pulse_hint": ("/fr/pulse/", "Swiss Alpine Hospitality Capital Pulse 2027", ": cinq questions pour investisseurs et exploitants, participation jusqu'à mi-janvier."),
@@ -305,6 +329,7 @@ def home(lang):
         f'<li class="field"><h3>{n}</h3><p class="who">{E(w)}</p><p>{E(x)}</p></li>'
         for n, w, x in f)
     way = "".join(f'<li><h3>{E(k)}</h3><p>{E(v)}</p></li>' for k, v in t["way"])
+    about = "".join(f'<p>{E(x)}</p>' for x in t["about"])
     mailto = f"mailto:{MAIL}?subject={urllib.parse.quote(t['mail_subject'])}"
     alts = [("en", "/"), ("de", "/de/"), ("fr", "/fr/"), ("x-default", "/")]
     return (head(t, t["title"], t["desc"], t["path"], alts) + f"""<div class="hero">
@@ -330,12 +355,17 @@ def home(lang):
 <ul class="way col-b">{way}</ul>
 </div></section>
 
-<section class="origin" id="{ids[2]}"><div class="wrap grid">
+<section class="sec about" id="{ids[2]}"><div class="wrap grid">
+<h2 class="h2 col-a">{E(t['h_about'])}</h2>
+<div class="about-t col-b">{about}</div>
+</div></section>
+
+<section class="origin" id="{ids[3]}"><div class="wrap grid">
 <h2 class="origin-h col-a">{E(t['h_origin'])}</h2>
 <p class="origin-t col-b">{E(t['origin'])}</p>
 </div></section>
 
-<section class="sec contact" id="{ids[3]}"><div class="wrap grid">
+<section class="sec contact" id="{ids[4]}"><div class="wrap grid">
 <h2 class="h2 col-a">{E(t['h_contact'])}</h2>
 <div class="col-b">
 <p class="contact-lead">{E(t['contact_lead'])}</p>

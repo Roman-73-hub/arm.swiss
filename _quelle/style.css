@@ -72,6 +72,10 @@ a:hover{text-decoration-thickness:2px}
 .way h3{font-size:var(--t-l);margin-bottom:12px}
 .way p{max-width:24em}
 
+/* Über mich: weisser Grund, Raster wie Haltung */
+.about-t{font-size:var(--t-l);line-height:1.45;max-width:30em}
+.about-t p + p{margin-top:1em}
+
 /* Herkunft: einzige Farbfläche, Kobaltblau, Schrift weiss */
 .origin{background:var(--kobalt);color:#fff;padding:var(--sp) 0}
 .origin-h{font-size:var(--t-4);line-height:1;letter-spacing:-.015em}
