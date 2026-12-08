@@ -39,6 +39,7 @@ a:hover{text-decoration-thickness:2px}
 .nav a{text-decoration:none;color:var(--g70)}
 .nav a:hover{color:var(--s100)}
 .nav .lang{color:var(--s100);font-weight:700}
+.nav-l{display:inline-flex;gap:14px}
 .top-dark .nav a{color:#fff;opacity:.72}
 .top-dark .nav a:hover,.top-dark .nav .lang{opacity:1;color:#fff}
 

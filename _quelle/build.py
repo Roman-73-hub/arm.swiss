@@ -6,7 +6,7 @@ import os, sys, html, json, shutil, urllib.parse
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/arm/site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.arm.swiss"
-CSS_V = "7"
+CSS_V = "8"
 E = html.escape
 
 ADDR = "Arm AG · Unterer Mattenweg 11 · 3920 Zermatt"
@@ -85,7 +85,7 @@ T = {
   "h_about": "About",
   "about": [
     "I am Roman Haller and have lived in Zermatt since the early 1990s. For 13 years I was on the executive board of the Burgergemeinde Zermatt’s hospitality group, responsible for revenue, marketing and sales and for repositioning hotels and restaurants. For six years I sat on the board of Gornergrat Experience AG.",
-    "Since then I have led and supported projects for municipalities and developers in Upper Valais (Oberwallis), from feasibility to concept.",
+    "Since then I have led and supported projects for municipalities, destinations and developers across Switzerland, from feasibility to concept.",
     "I also invest myself. As the owner, I converted the former Arm AG factory site in Biglen into loft apartments in 2015–2020, around 3,000 m³ and CHF 8m, and sold it. So I know a project from the side of the person whose money is in it.",
     "I trained as a carpenter. I am an IMD Business School alumnus.",
   ],
@@ -125,7 +125,7 @@ T = {
   "h_about": "Über mich",
   "about": [
     "Ich bin Roman Haller und lebe seit Anfang der 1990er Jahre in Zermatt. 13 Jahre war ich in der Geschäftsleitung der Hospitality-Gruppe der Burgergemeinde Zermatt, zuständig für Revenue, Marketing und Verkauf und für die Repositionierung von Hotels und Restaurants. Sechs Jahre sass ich im Verwaltungsrat der Gornergrat Experience AG.",
-    "Danach habe ich Projekte für Gemeinden und Bauherren im Oberwallis verantwortet und mitgetragen, von der Machbarkeit bis zum Konzept.",
+    "Danach habe ich Projekte für Gemeinden, Destinationen und Bauherren in der ganzen Schweiz verantwortet und mitgetragen, von der Machbarkeit bis zum Konzept.",
     "Ich investiere auch selbst. Das ehemalige Fabrikareal der Arm AG in Biglen habe ich 2015–2020 als Eigentümer zu Atelierwohnungen umgebaut, rund 3'000 m³ und CHF 8 Mio., und verkauft. Ein Projekt kenne ich deshalb auch von der Seite dessen, der das Geld einsetzt.",
     "Gelernt habe ich Schreiner. Ich bin Alumnus der IMD Business School.",
   ],
@@ -165,7 +165,7 @@ T = {
   "h_about": "À propos",
   "about": [
     "Je suis Roman Haller et je vis à Zermatt depuis le début des années 1990. Pendant 13 ans, j'ai été membre de la direction générale du groupe hôtelier de la Bourgeoisie de Zermatt, responsable du revenue, du marketing et de la vente et du repositionnement d'hôtels et de restaurants. Pendant six ans, j'ai siégé au conseil d'administration de Gornergrat Experience AG.",
-    "Depuis, j'ai porté et accompagné des projets pour des communes et des maîtres d'ouvrage dans le Haut-Valais, de la faisabilité au concept.",
+    "Depuis, j'ai porté et accompagné des projets pour des communes, des destinations et des maîtres d'ouvrage dans toute la Suisse, de la faisabilité au concept.",
     "J'investis aussi moi-même. Comme propriétaire, j'ai transformé l'ancien site industriel d'Arm AG à Biglen en appartements-ateliers entre 2015 et 2020, environ 3'000 m³ et CHF 8 millions, puis je l'ai vendu. Je connais donc un projet aussi du côté de celui qui y engage son argent.",
     "J'ai fait un apprentissage de menuisier. Je suis alumnus de l'IMD Business School.",
   ],
@@ -300,7 +300,7 @@ def header(t, nav=True, langs=None, dark=False):
     cls = "top top-dark" if dark else "top"
     return f"""<header class="{cls}"><div class="wrap top-in">
 <a class="mark" href="{t['path']}" aria-label="{E(t['home'])}">{mark}</a>
-<nav class="nav" aria-label="{ {'en':'Main','de':'Hauptnavigation'}.get(cur,'Navigation principale') }">{links}{lang_links}</nav>
+<nav class="nav" aria-label="{ {'en':'Main','de':'Hauptnavigation'}.get(cur,'Navigation principale') }">{links}<span class="nav-l">{lang_links}</span></nav>
 </div></header>
 """
 
