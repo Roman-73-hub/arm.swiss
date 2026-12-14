@@ -6,7 +6,7 @@ import os, sys, html, json, shutil, urllib.parse
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/arm/site"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.arm.swiss"
-CSS_V = "10"
+CSS_V = "11"
 E = html.escape
 
 ADDR = "Arm AG · Unterer Mattenweg 11 · 3920 Zermatt"
@@ -618,6 +618,114 @@ def pulse(lang):
 """ + PULSE_JS + footer(t, lang))
 
 
+# Festtagsgruss Dezember 2026 (noindex), Animation: Monogramm wird gewoben, Grund Rotbraun (Webfarbe)
+FEST_PATHS = {"en": "/festtage/", "de": "/de/festtage/", "fr": "/fr/festtage/"}
+FEST = {
+"en": {"title": "Season’s greetings from Zermatt", "lang_name": "English",
+       "t1": "Arm AG was founded in Biglen in 1865 and built weaving looms for five generations. The monogram in this film comes from the old woven trademark.",
+       "t2": "Thank you for the trust and the good conversations this year. A peaceful festive season and a good start to 2027.",
+       "replay": "Play again",
+       "c": ["Season’s greetings", "and warm wishes from Zermatt.", "ARM – Private Office · Since 1865"]},
+"de": {"title": "Schöne Festtage aus Zermatt", "lang_name": "Deutsch",
+       "t1": "Die Arm AG wurde 1865 in Biglen gegründet und hat über fünf Generationen Webstühle gebaut. Das Monogramm in diesem Film stammt aus der alten, gewobenen Firmenmarke.",
+       "t2": "Danke für das Vertrauen und die guten Gespräche in diesem Jahr. Schöne Festtage und einen guten Start ins 2027.",
+       "replay": "Nochmals abspielen",
+       "c": ["Schöne Festtage", "und herzliche Grüsse aus Zermatt.", "ARM – Private Office · Seit 1865"]},
+"fr": {"title": "Belles fêtes depuis Zermatt", "lang_name": "Français",
+       "t1": "Arm AG a été fondée à Biglen en 1865 et a construit des métiers à tisser pendant cinq générations. Le monogramme de ce film vient de l’ancienne marque tissée.",
+       "t2": "Merci pour la confiance et les bons échanges de cette année. Belles fêtes et un bon début d’année 2027.",
+       "replay": "Rejouer",
+       "c": ["Belles fêtes", "et chaleureuses salutations de Zermatt.", "ARM – Private Office · Depuis 1865"]},
+}
+
+FEST_JS = r"""<script>
+(function () {
+  var cv = document.getElementById('fest'); if (!cv || !cv.getContext) return;
+  var S = 1080, P = 8, N = S / P, M = 90, BG = '#884439', WHITE = '#FFFFFF';
+  function mix(hex, a) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function m(v) { return Math.round(v + (255 - v) * a); } return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')'; }
+  var WARP = mix(BG, .16), WEFT = mix(BG, .28);
+  var MONO = new Path2D(cv.getAttribute('data-d'));
+  var L = JSON.parse(cv.getAttribute('data-c'));
+  var K = 330 / 18, TX = M + 8.892 * K, TY = M + .5 * K;
+  var ctx = cv.getContext('2d');
+  function mk() { var c = document.createElement('canvas'); c.width = S; c.height = S; return c; }
+  var mask = mk(), mc = mask.getContext('2d'); mc.setTransform(K, 0, 0, K, TX, TY); mc.fill(MONO, 'evenodd');
+  var md = mc.getImageData(0, 0, S, S).data;
+  function inside(x, y) { var h = 0, q = [[2,2],[6,2],[2,6],[6,6]];
+    for (var i = 0; i < 4; i++) { if (md[((y + q[i][1]) * S + x + q[i][0]) * 4 + 3] > 127) h++; } return h >= 2; }
+  var warp = mk(), wc = warp.getContext('2d'); wc.fillStyle = WARP;
+  for (var c = 0; c < N; c++) wc.fillRect(c * P + 1, 0, P - 2, S);
+  var cloth = mk(), cc = cloth.getContext('2d'); cc.fillStyle = BG; cc.fillRect(0, 0, S, S);
+  for (var r = 0; r < N; r++) for (var k = 0; k < N; k++) { var x = k * P, y = r * P;
+    if (inside(x, y)) { cc.fillStyle = WHITE; cc.fillRect(x, y + 1, P, P - 1); }
+    else if ((r + k) % 2 === 0) { cc.fillStyle = WEFT; cc.fillRect(x, y + 1, P, P - 2); }
+    else { cc.fillStyle = WARP; cc.fillRect(x + 1, y, P - 2, P); } }
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { v = cl(v); return v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2; }
+  function eo(v) { v = cl(v); return 1 - Math.pow(1 - v, 3); }
+  var DUR = 11;
+  function render(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, S, S);
+    var f = ease((t - 6.5) / 1);
+    if (f < 1) { ctx.globalAlpha = 1 - f;
+      for (var c = 0; c < N; c++) { var s0 = .2 + (c / N) * .8, q = eo((t - s0) / .5);
+        if (q > 0) ctx.drawImage(warp, c * P, 0, P, S * q, c * P, 0, P, S * q); }
+      var rows = cl((t - 1.3) / 5) * N, full = Math.floor(rows), part = rows - full;
+      if (full > 0) { var h = full * P; ctx.drawImage(cloth, 0, S - h, S, h, 0, S - h, S, h); }
+      if (full < N && part > 0) { var y = (N - 1 - full) * P, w = Math.round(S * part), x0 = full % 2 ? S - w : 0;
+        ctx.drawImage(cloth, x0, y, w, P, x0, y, w, P); }
+      ctx.globalAlpha = 1; }
+    if (f > 0) { ctx.globalAlpha = f; ctx.setTransform(K, 0, 0, K, TX, TY); ctx.fillStyle = WHITE; ctx.fill(MONO, 'evenodd');
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; }
+    var lines = [['bold 76px Arial, Helvetica, sans-serif', 858], ['44px Arial, Helvetica, sans-serif', 922], ['24px Arial, Helvetica, sans-serif', 990]];
+    ctx.fillStyle = WHITE; ctx.textAlign = 'left';
+    for (var i = 0; i < 3; i++) { var a = eo((t - (7.4 + i * .3)) / .8); if (a <= 0) continue;
+      ctx.globalAlpha = a; ctx.font = lines[i][0]; ctx.fillText(L[i], M, lines[i][1] + (1 - a) * 14); }
+    ctx.globalAlpha = 1;
+  }
+  var raf = null, st = null;
+  function loop(ts) { if (st === null) st = ts; var t = (ts - st) / 1000; render(Math.min(t, DUR)); if (t < DUR) raf = requestAnimationFrame(loop); }
+  function play() { if (raf) cancelAnimationFrame(raf); st = null; raf = requestAnimationFrame(loop); }
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var go = function () { if (still) render(DUR); else play(); };
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('bold 76px Arial'), document.fonts.load('44px Arial')]).then(go, go); else go();
+  cv.addEventListener('click', play);
+  var b = document.getElementById('fest-replay'); if (b) b.addEventListener('click', play);
+})();
+</script>
+"""
+
+def festtage(lang):
+    t = T[lang]; F = FEST[lang]
+    path = FEST_PATHS[lang]
+    alts = [(l, FEST_PATHS[l]) for l in ("en", "de", "fr")]
+    langs = "".join(
+        f'<a class="lang{" on" if l == lang else ""}" href="{FEST_PATHS[l]}" hreflang="{l}" lang="{l}" title="{FEST[l]["lang_name"]}"'
+        + (' aria-current="page"' if l == lang else '') + f'>{l.upper()}</a>'
+        for l in ("de", "en", "fr"))
+    hdr = f"""<header class="top"><div class="wrap top-in">
+<a class="mark" href="{t['path']}" aria-label="{E(t['home'])}">{svg('monogramm.svg')}</a>
+<nav class="nav nav-langs" aria-label="Language">{langs}</nav>
+</div></header>
+"""
+    import re as _re
+    d = _re.search(r' d="([^"]+)"', svg('monogramm-weiss.svg')).group(1)
+    h = head(t, f"{F['title']} | ARM", F["t1"], path, alts).replace(
+        '<meta property="og:type"', '<meta name="robots" content="noindex,nofollow">\n<meta property="og:type"', 1)
+    return (h + hdr + f"""<main id="main">
+<section class="fest-s"><div class="wrap">
+<canvas id="fest" class="fest-c" width="1080" height="1080" role="img" aria-label="{E(F['c'][0])}" data-d="{d}" data-c="{E(json.dumps(F['c'], ensure_ascii=False))}"></canvas>
+<p class="fest-r"><button type="button" id="fest-replay" class="fest-b">{E(F['replay'])}</button></p>
+<h1 class="fest-h">{E(F['title'])}</h1>
+<p class="fest-t">{E(F['t1'])}</p>
+<p class="fest-t">{E(F['t2'])}</p>
+<p class="fest-sig">Roman Haller<br>ARM – Private Office</p>
+</div></section>
+</main>
+""" + FEST_JS + footer(t, lang))
+
+
 def write(rel, s, relative=True):
     # Root-relative Pfade in relative umschreiben, damit die Seite auch unter
     # roman-73-hub.github.io/arm.swiss/ (Vorschau) und unter www.arm.swiss läuft.
@@ -638,6 +746,8 @@ def main():
             write(LEGAL_PATH[lang][kind], legal(lang, kind))
     for lang in ("en", "de", "fr"):
         write(PULSE[lang]["path"], pulse(lang))
+    for lang in ("en", "de", "fr"):
+        write(FEST_PATHS[lang], festtage(lang))
     write("/404.html", notfound(), relative=False)
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(HERE, "assets", "favicon.svg"), os.path.join(OUT, "favicon.svg"))
