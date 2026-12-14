@@ -623,7 +623,7 @@ FEST_PATHS = {"en": "/festtage/", "de": "/de/festtage/", "fr": "/fr/festtage/"}
 FEST = {
 "en": {"title": "Season’s greetings from Zermatt", "lang_name": "English",
        "t1": "Arm AG was founded in Biglen in 1865 and built weaving looms for five generations. The monogram in this film comes from the old woven trademark.",
-       "t2": "Thank you for the trust and the good conversations this year. A peaceful festive season and a good start to 2027.",
+       "t2": "Thank you for your trust and the good conversations this year. A peaceful festive season and a good start to 2027.",
        "replay": "Play again",
        "c": ["Season’s greetings", "and warm wishes from Zermatt.", "ARM – Private Office · Since 1865"]},
 "de": {"title": "Schöne Festtage aus Zermatt", "lang_name": "Deutsch",
